@@ -1,16 +1,19 @@
-node_modules/
-dist/
-dist_out/
-build/
 data/
-.puppeteer-cache/
 .env
 .env.*
 *.log
 *.lock
-!package-lock.json
 .DS_Store
 Thumbs.db
 
 .agents/
 AGENTS.md
+
+server-rs/target/
+!server-rs/Cargo.lock
+
+# leftovers from the retired Node/Electron build; safe to delete
+node_modules/
+dist/
+dist_out/
+.puppeteer-cache/

@@ -1,20 +1,19 @@
-# ── Stage 1: install production deps ─────────────────────────────────────────
-FROM node:20-slim AS deps
-WORKDIR /app
-# python3 + make + g++ are required to compile better-sqlite3 (native addon)
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    python3 make g++ && \
-    rm -rf /var/lib/apt/lists/*
-COPY package*.json ./
-RUN npm ci --omit=dev
+# ── Stage 1: build the Rust backend ──────────────────────────────────────────
+FROM rust:1-slim-bookworm AS build
+WORKDIR /src
+# index.html, login.html, favicon.svg and static/ are embedded into the binary at compile time
+COPY index.html login.html favicon.svg ./
+COPY static ./static
+COPY server-rs ./server-rs
+RUN cd server-rs && cargo build --release
 
-# ── Stage 2: runtime image ────────────────────────────────────────────────────
-FROM node:20-slim
+# ── Stage 2: runtime image ───────────────────────────────────────────────────
+FROM debian:bookworm-slim
 WORKDIR /app
 
 # Runtime libs for Chrome auto-downloaded to /app/data/.chromium/ on first CF bypass use.
-# node:20-slim is Debian-based (glibc), so the Google Chrome binary works correctly.
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
     libnss3 \
     libnspr4 \
     libatk1.0-0 \
@@ -30,22 +29,20 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libasound2 \
     libpango-1.0-0 \
     libcairo2 \
-    ca-certificates \
+    ca-certificates curl \
     fonts-freefont-ttf \
     && rm -rf /var/lib/apt/lists/*
 
-# Copy production node_modules from deps stage
-COPY --from=deps /app/node_modules ./node_modules
-
-# Copy app source (no Electron files needed for web mode)
-COPY index.html server.js login.html favicon.svg ./
-COPY extensions/ ./extensions/
+COPY --from=build /src/server-rs/target/release/vlt-tracker /usr/local/bin/vlt-tracker
 
 EXPOSE 3000
-ENV NODE_ENV=production
+ENV PORT=3000
 
 # Mount a volume here to persist user accounts and sessions across container restarts.
 # Example: docker run -v vlt-data:/app/data ...
 VOLUME ["/app/data"]
 
-CMD ["node", "server.js"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD curl -fsS "http://localhost:${PORT}/api/auth/status" || exit 1
+
+CMD ["vlt-tracker"]

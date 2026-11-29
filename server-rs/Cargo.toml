@@ -1,0 +1,45 @@
+[package]
+name = "vlt-tracker"
+version = "2.1.0"
+edition = "2021"
+description = "VLT Tracker backend (Rust port of server.js)"
+license = "MIT"
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
+
+[dependencies]
+aes-gcm = "0.11.1"
+parking_lot = "0.12"
+axum = "0.8.9"
+base64 = "0.23.1"
+bcrypt = "0.19.3"
+bytes = "1.12.1"
+chromiumoxide = "0.9.1"
+chrono = "0.4.45"
+futures = "0.3.34"
+hex = "0.4.3"
+hmac = "0.13.0"
+http-body-util = "0.1.5"
+hyper = "1.12.0"
+hyper-util = "0.1.21"
+rand = "0.10.3"
+regex = "1.13.1"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls-no-provider", "stream", "json", "query"] }
+rusqlite = { version = "0.40.2", features = ["bundled"] }
+rustls = { version = "0.23.46", default-features = false, features = ["ring", "std", "tls12"] }
+scrypt = "0.12.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.154", features = ["preserve_order"] }
+sha2 = "0.11.1"
+tokio = { version = "1.53.3", features = ["full"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["ring", "tls12"] }
+url = "2.5.8"
+webpki-roots = "1.0.9"
+zip = "9.0.3"
+
+[dev-dependencies]
+reqwest = { version = "0.13.5", default-features = false, features = ["cookies", "json", "rustls-no-provider"] }
+tempfile = "3.27.0"

@@ -11,50 +11,53 @@ permissions:
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest, ubuntu-latest]
+        include:
+          - os: ubuntu-latest
+            name: linux-x64
+            bin: vlt-tracker
+          - os: windows-latest
+            name: windows-x64
+            bin: vlt-tracker.exe
+          - os: macos-latest
+            name: macos-arm64
+            bin: vlt-tracker
     runs-on: ${{ matrix.os }}
-    
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
-        
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
         with:
-          node-version: '20'
-          cache: 'npm'
+          workspaces: server-rs
 
-      - name: Install Dependencies (Unix)
+      - name: Test
+        run: cargo test --manifest-path server-rs/Cargo.toml
+
+      - name: Build
+        run: cargo build --release --manifest-path server-rs/Cargo.toml
+
+      # The UI is embedded in the binary, so the executable is the whole release.
+      - name: Package (Unix)
         if: matrix.os != 'windows-latest'
-        run: npm ci
-
-      - name: Install Dependencies (Windows)
-        if: matrix.os == 'windows-latest'
-        run: npm ci --ignore-scripts
-        
-      - name: Build and Publish Electron Releases
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NODE_TLS_REJECT_UNAUTHORIZED: 0
-        run: npx electron-builder --publish always
-
-      - name: Create Linux CLI Bundle
-        if: matrix.os == 'ubuntu-latest'
         run: |
-          mkdir -p vlt-tracker-cli
-          cp server.js index.html login.html favicon.svg package.json vlt-tracker-cli/
-          cp -r extensions vlt-tracker-cli/
-          cp -r node_modules vlt-tracker-cli/
-          echo '#!/bin/bash' > vlt-tracker-cli/vlt-tracker.sh
-          echo 'cd "$(dirname "$0")"' >> vlt-tracker-cli/vlt-tracker.sh
-          echo 'node server.js "$@"' >> vlt-tracker-cli/vlt-tracker.sh
-          chmod +x vlt-tracker-cli/vlt-tracker.sh
-          tar -czf vlt-tracker-linux-cli.tar.gz vlt-tracker-cli/
+          mkdir -p dist
+          cp server-rs/target/release/${{ matrix.bin }} dist/
+          tar -czf vlt-tracker-${{ matrix.name }}.tar.gz -C dist ${{ matrix.bin }}
         shell: bash
-        
-      - name: Upload Linux CLI Bundle
-        if: matrix.os == 'ubuntu-latest'
+
+      - name: Package (Windows)
+        if: matrix.os == 'windows-latest'
+        run: Compress-Archive -Path server-rs/target/release/${{ matrix.bin }} -DestinationPath vlt-tracker-${{ matrix.name }}.zip
+        shell: pwsh
+
+      - name: Upload to release
         uses: softprops/action-gh-release@v2
         with:
-          files: vlt-tracker-linux-cli.tar.gz
+          files: |
+            vlt-tracker-${{ matrix.name }}.tar.gz
+            vlt-tracker-${{ matrix.name }}.zip
+          fail_on_unmatched_files: false

@@ -1,8 +1,5 @@
-node_modules/
-dist/
-build/
 .git/
 .github/
 *.md
 *.log
-main.js
+server-rs/target/

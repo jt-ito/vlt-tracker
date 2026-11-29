@@ -5,16 +5,16 @@ Write-Host "=========================================" -ForegroundColor Cyan
 Write-Host "Build & Push started at: $($startTime.ToString('yyyy-MM-dd HH:mm:ss'))" -ForegroundColor Cyan
 Write-Host "=========================================" -ForegroundColor Cyan
 
-# Read version dynamically from package.json
-$packageJsonPath = Join-Path $PSScriptRoot "package.json"
-if (-not (Test-Path $packageJsonPath)) {
-    Write-Error "Could not find package.json in $PSScriptRoot"
+# Read version dynamically from server-rs/Cargo.toml
+$cargoTomlPath = Join-Path $PSScriptRoot "server-rs/Cargo.toml"
+if (-not (Test-Path $cargoTomlPath)) {
+    Write-Error "Could not find server-rs/Cargo.toml in $PSScriptRoot"
     exit 1
 }
 
-$version = (Get-Content $packageJsonPath -Raw | ConvertFrom-Json).version
+$version = (Select-String -Path $cargoTomlPath -Pattern '^version\s*=\s*"([^"]+)"' | Select-Object -First 1).Matches.Groups[1].Value
 if (-not $version) {
-    Write-Error "Could not extract version from package.json"
+    Write-Error "Could not extract version from Cargo.toml"
     exit 1
 }
 
