@@ -10,6 +10,29 @@ Paste a link and VLT Tracker fills in the title, author, tags and cover. Mark wh
 
 > VLT Tracker is a tracking tool. It does not host, store or stream any reading material. Metadata and covers come from public endpoints, and the project has no affiliation with them.
 
+## A look around
+
+![Library grid](docs/screenshots/library-grid.webp)
+
+| | |
+|:---|:---|
+| ![Detail list](docs/screenshots/library-list.webp) | ![Light theme](docs/screenshots/library-light.webp) |
+| **Detail list** with progress, notes, tags and one-click lookups | **Light theme** |
+| ![Edit entry](docs/screenshots/entry-form.webp) | ![Add menu](docs/screenshots/add-menu.webp) |
+| **Edit entry**: status and progress first, the rest tucked away | **Add menu**: import from a link, bulk import, tag manager, exports |
+| ![Statistics](docs/screenshots/stats.webp) | ![Settings](docs/screenshots/settings.webp) |
+| **Statistics** | **Settings** |
+
+On a phone the same library fits in one column and dialogs stay centred:
+
+<p>
+  <img src="docs/screenshots/mobile-library.webp" width="260" alt="Library on a phone">
+  &nbsp;
+  <img src="docs/screenshots/mobile-entry-form.webp" width="260" alt="Edit entry on a phone">
+</p>
+
+The screenshots use a demo library of public series. Covers belong to their publishers.
+
 ## What it does
 
 - **Add things fast.** Paste a link, type a title and pick an AniList match, or drop in a whole list of links and let the batch queue work through them at a polite pace.

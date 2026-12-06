@@ -14,3 +14,5 @@ HANDOFF.md
 *.db-*
 .DS_Store
 Thumbs.db
+demo/
+docs/

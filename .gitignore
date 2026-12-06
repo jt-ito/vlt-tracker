@@ -18,3 +18,4 @@ dist/
 dist_out/
 .puppeteer-cache/
 HANDOFF.md
+demo/
