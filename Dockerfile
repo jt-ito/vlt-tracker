@@ -29,7 +29,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libasound2 \
     libpango-1.0-0 \
     libcairo2 \
-    ca-certificates curl \
+    ca-certificates \
     fonts-freefont-ttf \
     && rm -rf /var/lib/apt/lists/*
 
