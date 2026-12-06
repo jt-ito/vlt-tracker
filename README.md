@@ -71,7 +71,7 @@ services:
     restart: unless-stopped
 ```
 
-Keep `/app/data` on a volume. It holds the database, your covers and the session secret.
+Everything you save (database, covers, session secret) lives in `/app/data`, so that mount is the only thing to back up.
 
 ### Installers and downloads
 
