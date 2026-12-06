@@ -4,6 +4,8 @@ on:
   push:
     tags:
       - 'v*'
+    branches:
+      - installers-test   # builds and smoke-tests every package without publishing
 
 permissions:
   contents: write
@@ -16,13 +18,10 @@ jobs:
         include:
           - os: ubuntu-latest
             name: linux-x64
-            bin: vlt-tracker
           - os: windows-latest
             name: windows-x64
-            bin: vlt-tracker.exe
           - os: macos-latest
             name: macos-arm64
-            bin: vlt-tracker
     runs-on: ${{ matrix.os }}
 
     steps:
@@ -40,24 +39,168 @@ jobs:
       - name: Build
         run: cargo build --release --manifest-path server-rs/Cargo.toml
 
-      # The UI is embedded in the binary, so the executable is the whole release.
-      - name: Package (Unix)
-        if: matrix.os != 'windows-latest'
-        run: |
-          mkdir -p dist
-          cp server-rs/target/release/${{ matrix.bin }} dist/
-          tar -czf vlt-tracker-${{ matrix.name }}.tar.gz -C dist ${{ matrix.bin }}
+      - name: Read version
+        id: ver
         shell: bash
+        run: echo "v=$(grep -m1 '^version' server-rs/Cargo.toml | cut -d'"' -f2)" >> "$GITHUB_OUTPUT"
 
+      # ── Linux: tar.gz (CLI) and .deb (installer + systemd unit) ──────────
+      - name: Package (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          V=${{ steps.ver.outputs.v }}
+          BIN=server-rs/target/release/vlt-tracker
+          tar -czf vlt-tracker-linux-x64.tar.gz -C server-rs/target/release vlt-tracker
+
+          ROOT=pkg/vlt-tracker_${V}_amd64
+          install -Dm755 "$BIN" "$ROOT/usr/bin/vlt-tracker"
+          install -Dm644 packaging/linux/vlt-tracker.service "$ROOT/lib/systemd/system/vlt-tracker.service"
+          install -Dm644 packaging/linux/vlt-tracker.desktop "$ROOT/usr/share/applications/vlt-tracker.desktop"
+          install -Dm644 static/pwa/icon-512.png "$ROOT/usr/share/icons/hicolor/512x512/apps/vlt-tracker.png"
+          install -Dm644 LICENSE "$ROOT/usr/share/doc/vlt-tracker/copyright"
+          mkdir -p "$ROOT/DEBIAN"
+          SIZE=$(du -sk "$ROOT/usr" | cut -f1)
+          cat > "$ROOT/DEBIAN/control" <<EOF
+          Package: vlt-tracker
+          Version: $V
+          Section: utils
+          Priority: optional
+          Architecture: amd64
+          Depends: libc6, ca-certificates
+          Installed-Size: $SIZE
+          Maintainer: jt-ito <noreply@users.noreply.github.com>
+          Homepage: https://github.com/jt-ito/vlt-tracker
+          Description: Self-hosted manga library tracker
+           Single-binary web app with an embedded database. Start it with
+           "sudo systemctl enable --now vlt-tracker" and open http://localhost:3000.
+          EOF
+          sed -i 's/^          //' "$ROOT/DEBIAN/control"
+          dpkg-deb --build --root-owner-group "$ROOT" vlt-tracker-linux-x64.deb
+
+      - name: Smoke test (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          dpkg-deb -I vlt-tracker-linux-x64.deb
+          # CLI archive
+          mkdir cli && tar -xzf vlt-tracker-linux-x64.tar.gz -C cli
+          (cd cli && PORT=3901 DOCKER=1 ./vlt-tracker >/dev/null 2>&1 & echo $! > ../cli.pid)
+          curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://localhost:3901/api/auth/status
+          kill "$(cat cli.pid)"
+          # installer + service
+          sudo dpkg -i vlt-tracker-linux-x64.deb
+          test -x /usr/bin/vlt-tracker
+          sudo systemctl start vlt-tracker
+          curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://localhost:3000/api/auth/status
+          sudo systemctl stop vlt-tracker
+          sudo test -f /var/lib/private/vlt-tracker/data/users.db || sudo find /var/lib -name users.db
+          sudo apt-get remove -y vlt-tracker
+
+      # ── Windows: portable zip and Inno Setup installer ───────────────────
       - name: Package (Windows)
-        if: matrix.os == 'windows-latest'
-        run: Compress-Archive -Path server-rs/target/release/${{ matrix.bin }} -DestinationPath vlt-tracker-${{ matrix.name }}.zip
+        if: runner.os == 'Windows'
         shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = 'server-rs/target/release/vlt-tracker.exe'
+          Compress-Archive -Path $exe -DestinationPath vlt-tracker-windows-x64-portable.zip
+          $iscc = (Get-Command iscc -ErrorAction SilentlyContinue).Source
+          if (-not $iscc) { $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
+          Copy-Item $exe packaging/windows/vlt-tracker.exe
+          & $iscc "/DAppVersion=${{ steps.ver.outputs.v }}" "/DSourceExe=vlt-tracker.exe" "/O$PWD" packaging/windows/vlt-tracker.iss
+          if ($LASTEXITCODE -ne 0) { throw 'ISCC failed' }
+
+      - name: Smoke test (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dir = Join-Path $env:RUNNER_TEMP 'vlt-installed'
+          Start-Process -Wait -FilePath .\vlt-tracker-windows-x64-setup.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=$dir"
+          if (-not (Test-Path "$dir\vlt-tracker.exe")) { throw 'installer did not place vlt-tracker.exe' }
+          $env:PORT = '3902'; $env:DOCKER = '1'
+          $work = Join-Path $env:RUNNER_TEMP 'vlt-work'; New-Item -ItemType Directory -Force $work | Out-Null
+          $p = Start-Process -PassThru -WorkingDirectory $work -FilePath "$dir\vlt-tracker.exe" -WindowStyle Hidden
+          curl.exe --retry 20 --retry-delay 1 --retry-connrefused -fsS http://localhost:3902/api/auth/status
+          if ($LASTEXITCODE -ne 0) { throw 'installed exe did not answer' }
+          Stop-Process -Id $p.Id -Force
+          Start-Process -Wait -FilePath "$dir\unins000.exe" -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES'
+          # portable zip
+          Expand-Archive vlt-tracker-windows-x64-portable.zip -DestinationPath portable
+          $p = Start-Process -PassThru -WorkingDirectory $work -FilePath .\portable\vlt-tracker.exe -WindowStyle Hidden
+          $env:PORT = '3902'
+          curl.exe --retry 20 --retry-delay 1 --retry-connrefused -fsS http://localhost:3902/api/auth/status
+          if ($LASTEXITCODE -ne 0) { throw 'portable exe did not answer' }
+          Stop-Process -Id $p.Id -Force
+
+      # ── macOS: tar.gz (CLI) and .dmg containing an app bundle ────────────
+      - name: Package (macOS)
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          V=${{ steps.ver.outputs.v }}
+          BIN=server-rs/target/release/vlt-tracker
+          tar -czf vlt-tracker-macos-arm64.tar.gz -C server-rs/target/release vlt-tracker
+
+          APP="dmgroot/VLT Tracker.app"
+          mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+          cp "$BIN" "$APP/Contents/Resources/vlt-tracker"
+          cp packaging/macos/launcher.sh "$APP/Contents/MacOS/launcher"
+          chmod +x "$APP/Contents/MacOS/launcher" "$APP/Contents/Resources/vlt-tracker"
+          sed "s/__VERSION__/$V/g" packaging/macos/Info.plist > "$APP/Contents/Info.plist"
+
+          mkdir icon.iconset
+          for s in 16 32 64 128 256 512; do
+            sips -z $s $s static/pwa/icon-512.png --out icon.iconset/icon_${s}x${s}.png >/dev/null
+          done
+          iconutil -c icns icon.iconset -o "$APP/Contents/Resources/icon.icns"
+
+          # Ad-hoc signature only; there is no Developer ID, so Gatekeeper asks for a right-click > Open.
+          codesign --force --deep -s - "$APP"
+          ln -s /Applications dmgroot/Applications
+          hdiutil create -volname "VLT Tracker" -srcfolder dmgroot -ov -format UDZO vlt-tracker-macos-arm64.dmg
+
+      - name: Smoke test (macOS)
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir cli && tar -xzf vlt-tracker-macos-arm64.tar.gz -C cli
+          (cd cli && PORT=3903 DOCKER=1 ./vlt-tracker >/dev/null 2>&1 & echo $! > ../cli.pid)
+          curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://localhost:3903/api/auth/status
+          kill "$(cat cli.pid)"
+          hdiutil attach vlt-tracker-macos-arm64.dmg -mountpoint /Volumes/vlt -nobrowse -quiet
+          test -x "/Volumes/vlt/VLT Tracker.app/Contents/MacOS/launcher"
+          (PORT=3904 DOCKER=1 "/Volumes/vlt/VLT Tracker.app/Contents/MacOS/launcher" >/dev/null 2>&1 & echo $! > app.pid)
+          curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://localhost:3904/api/auth/status
+          kill "$(cat app.pid)" || true
+          test -f "$HOME/Library/Application Support/VLT Tracker/data/users.db"
+          hdiutil detach /Volumes/vlt -quiet
+
+      - name: Keep build outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: vlt-tracker-${{ matrix.name }}
+          path: |
+            vlt-tracker-*.tar.gz
+            vlt-tracker-*.zip
+            vlt-tracker-*.deb
+            vlt-tracker-*.dmg
+            vlt-tracker-*-setup.exe
 
       - name: Upload to release
+        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            vlt-tracker-${{ matrix.name }}.tar.gz
-            vlt-tracker-${{ matrix.name }}.zip
+            vlt-tracker-*.tar.gz
+            vlt-tracker-*.zip
+            vlt-tracker-*.deb
+            vlt-tracker-*.dmg
+            vlt-tracker-*-setup.exe
           fail_on_unmatched_files: false

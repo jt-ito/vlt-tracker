@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=VLT Tracker
+Comment=Self-hosted manga library tracker
+Exec=sh -c 'mkdir -p "$HOME/.local/share/vlt-tracker" && cd "$HOME/.local/share/vlt-tracker" && exec vlt-tracker'
+Icon=vlt-tracker
+Terminal=true
+Categories=Utility;

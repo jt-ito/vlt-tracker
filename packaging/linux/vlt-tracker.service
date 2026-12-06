@@ -1,0 +1,19 @@
+[Unit]
+Description=VLT Tracker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/vlt-tracker
+DynamicUser=yes
+StateDirectory=vlt-tracker
+WorkingDirectory=/var/lib/vlt-tracker
+Environment=VLT_DATA_DIR=/var/lib/vlt-tracker/data
+# No desktop session here: do not open a browser, solve challenges headless.
+Environment=DOCKER=1
+# Plain HTTP on your LAN. Remove this line if a proxy in front handles HTTPS redirects.
+Environment=VLT_HTTPS=false
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
