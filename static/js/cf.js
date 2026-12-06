@@ -32,7 +32,7 @@
         cfServerSessionId = sessionId;
         if (headless) {
           document.getElementById('cfPanelSubtitle').textContent = 'Attempting bypass & streaming screen…';
-          document.getElementById('cfServerStatusText').textContent = '⏳ Solving Cloudflare challenge…';
+          document.getElementById('cfServerStatusText').innerHTML = iconText('hourglass', 'Solving Cloudflare challenge…');
           document.getElementById('cfServerStatusSub').textContent =
             'Click the verification checkbox in the preview below if prompted, or solve in your browser and paste HTML.';
         } else {
@@ -46,14 +46,14 @@
         // Stop after 2 minutes if headless bypass doesn't complete
         cfPollTimeout = setTimeout(() => {
           clearInterval(cfPollInterval); cfPollInterval = null;
-          document.getElementById('cfServerStatusText').textContent = '⏱ Timed out';
+          document.getElementById('cfServerStatusText').innerHTML = iconText('timer', 'Timed out');
           document.getElementById('cfServerStatusSub').textContent =
-            'Automatic attempt timed out. Open in your browser (↗ Open in New Tab) and paste the page HTML below.';
+            'Automatic attempt timed out. Open in your browser (Open in New Tab) and paste the page HTML below.';
           document.getElementById('cfGrabBtn').disabled = false;
         }, 120000);
       })
       .catch(err => {
-        document.getElementById('cfServerStatusText').textContent = '❌ ' + err.message;
+        document.getElementById('cfServerStatusText').innerHTML = iconText('circle-x', err.message);
         document.getElementById('cfServerStatusSub').textContent =
           'Make sure the VLT Tracker server is running.';
       });
@@ -101,14 +101,14 @@
         document.getElementById('importBackdrop').classList.remove('hidden');
         showImportPreview(result, savedUrl);
       } else if (data.status === 'downloading') {
-        document.getElementById('cfServerStatusText').textContent = '⏬ ' + (data.message || 'Downloading browser…');
+        document.getElementById('cfServerStatusText').innerHTML = iconText('download', data.message || 'Downloading browser…');
         document.getElementById('cfServerStatusSub').textContent = 'One-time download, will be saved for future use.';
       } else if (data.status === 'error') {
         clearInterval(cfPollInterval);
         cfPollInterval = null;
-        document.getElementById('cfServerStatusText').textContent = '❌ ' + data.error;
+        document.getElementById('cfServerStatusText').innerHTML = iconText('circle-x', data.error);
         document.getElementById('cfServerStatusSub').textContent =
-          'Challenge could not be passed automatically. Please open in your browser (↗ Open in New Tab), pass the check, and paste the page HTML below.';
+          'Challenge could not be passed automatically. Please open in your browser (Open in New Tab), pass the check, and paste the page HTML below.';
         document.getElementById('cfGrabBtn').disabled = false;
       }
       // status 'open' or 'notfound': keep polling
@@ -149,7 +149,7 @@
   function parsePastedCfHtml() {
     const raw = (document.getElementById('cfManualHtml')?.value || '').trim();
     if (!raw) {
-      alert('Please paste the page HTML source first.');
+      showMessage('Please paste the page HTML source first.');
       return;
     }
     const savedUrl = cfPanelUrl || (document.getElementById('importUrl')?.value || '').trim();

@@ -25,7 +25,8 @@
       b.setAttribute('aria-pressed', String(name === currentList));
       const left = document.createElement('span');
       left.className = 'filter-left';
-      left.textContent = '📁 ' + name;
+      left.innerHTML = svgIcon('folder') + ' ';
+      left.append(name);
       const badge = document.createElement('span');
       badge.className = 'badge';
       badge.textContent = count;
@@ -54,7 +55,8 @@
       b.type = 'button';
       b.className = 'chip' + (on ? ' on' : '');
       b.setAttribute('aria-pressed', String(on));
-      b.textContent = (on ? '✓ ' : '+ ') + name;
+      b.innerHTML = svgIcon(on ? 'check' : 'plus') + ' ';
+      b.append(name);
       b.onclick = () => {
         const cur = document.getElementById('fLists').value.split(',').map(t => t.trim()).filter(Boolean);
         const next = on ? cur.filter(c => c.toLowerCase() !== name.toLowerCase()) : [...cur, name];

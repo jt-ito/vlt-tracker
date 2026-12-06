@@ -20,8 +20,8 @@
     const title = document.getElementById('fTitle').value.trim();
     if (!title) { document.getElementById('fTitle').focus(); return; }
     openLookupLog();
-    logLine(`🔍 "${title}" — AniList`, 'info');
-    logLine('⏳ Querying AniList…');
+    logLine(`:search: "${title}" — AniList`, 'info');
+    logLine(':hourglass: Querying AniList…');
     try {
       const query = `query($s:String){Media(search:$s,type:MANGA,sort:SEARCH_MATCH){id idMal status chapters volumes title{romaji english}coverImage{large}staff(perPage:1){nodes{name{full}}}description(asHtml:false)genres tags{name rank}}}`;
       const res = await Promise.race([
@@ -43,26 +43,26 @@
         ...(media.genres || []),
         ...(media.tags || []).slice().sort((a,b) => (b.rank||0) - (a.rank||0)).filter(t => t.rank >= 60).map(t => t.name),
       ];
-      if (pickedTitle) { document.getElementById('fTitle').value = pickedTitle; logLine(`📝 Title: ${pickedTitle}`, 'ok'); }
-      if (author) { document.getElementById('fAuthor').value = author; logLine(`✍️ Author: ${author}`, 'ok'); }
+      if (pickedTitle) { document.getElementById('fTitle').value = pickedTitle; logLine(`:type: Title: ${pickedTitle}`, 'ok'); }
+      if (author) { document.getElementById('fAuthor').value = author; logLine(`:pen-line: Author: ${author}`, 'ok'); }
       if (media.id) anilistIdState = media.id;
       if (media.idMal) malIdState = media.idMal;
       pubStatusState = mapAniListStatus(media.status) || pubStatusState;
       if (image && settings.keepScrapedImage && document.getElementById('fThumb').value.trim()) {
-        logLine('🖼️ Kept existing cover (setting enabled)', 'info');
+        logLine(':image: Kept existing cover (setting enabled)', 'info');
       } else if (image) {
-        document.getElementById('fThumb').value = image; previewThumb(); logLine('🖼️ Cover image updated', 'ok');
+        document.getElementById('fThumb').value = image; previewThumb(); logLine(':image: Cover image updated', 'ok');
       }
       if (tags.length) {
         const existing = document.getElementById('fTags').value.split(',').map(t => t.trim()).filter(Boolean);
         const merged = [...new Set([...existing, ...tags])];
         document.getElementById('fTags').value = merged.join(', ');
         renderTagsPreview();
-        logLine(`🏷️ ${tags.length} tags applied`, 'ok');
+        logLine(`:tag: ${tags.length} tags applied`, 'ok');
       }
-      if (!pickedTitle && !author && !image && !tags.length) logLine('⚠️ No data found', 'err');
+      if (!pickedTitle && !author && !image && !tags.length) logLine(':triangle-alert: No data found', 'err');
     } catch(e) {
-      logLine('❌ AniList error: ' + e.message, 'err');
+      logLine(':circle-x: AniList error: ' + e.message, 'err');
     }
   }
 
@@ -70,8 +70,8 @@
     const title = document.getElementById('fTitle').value.trim();
     if (!title) { document.getElementById('fTitle').focus(); return; }
     openLookupLog();
-    logLine(`🔍 "${title}" — MangaUpdates`, 'info');
-    logLine('⏳ Querying MangaUpdates…');
+    logLine(`:search: "${title}" — MangaUpdates`, 'info');
+    logLine(':hourglass: Querying MangaUpdates…');
     try {
       const res = await Promise.race([
         fetchMangaUpdatesSearch(title),
@@ -101,19 +101,19 @@
           }
         } catch(_) {}
       }
-      if (pickedTitle) { document.getElementById('fTitle').value = pickedTitle; logLine(`📝 Title: ${pickedTitle}`, 'ok'); }
-      if (author) { document.getElementById('fAuthor').value = author; logLine(`✍️ Author: ${author}`, 'ok'); }
-      if (image) { document.getElementById('fThumb').value = image; previewThumb(); logLine('🖼️ Cover image updated', 'ok'); }
+      if (pickedTitle) { document.getElementById('fTitle').value = pickedTitle; logLine(`:type: Title: ${pickedTitle}`, 'ok'); }
+      if (author) { document.getElementById('fAuthor').value = author; logLine(`:pen-line: Author: ${author}`, 'ok'); }
+      if (image) { document.getElementById('fThumb').value = image; previewThumb(); logLine(':image: Cover image updated', 'ok'); }
       if (tags.length) {
         const existing = document.getElementById('fTags').value.split(',').map(t => t.trim()).filter(Boolean);
         const merged = [...new Set([...existing, ...tags])];
         document.getElementById('fTags').value = merged.join(', ');
         renderTagsPreview();
-        logLine(`🏷️ ${tags.length} tags applied`, 'ok');
+        logLine(`:tag: ${tags.length} tags applied`, 'ok');
       }
-      if (!pickedTitle && !author && !image && !tags.length) logLine('⚠️ No data found', 'err');
+      if (!pickedTitle && !author && !image && !tags.length) logLine(':triangle-alert: No data found', 'err');
     } catch(e) {
-      logLine('❌ MangaUpdates error: ' + e.message, 'err');
+      logLine(':circle-x: MangaUpdates error: ' + e.message, 'err');
     }
   }
 
@@ -124,8 +124,8 @@
     const authorStr = document.getElementById('fAuthor').value.trim();
 
     openLookupLog();
-    logLine(`🔍 "${title}" — NHentai`, 'info');
-    logLine('⏳ Querying NHentai…');
+    logLine(`:search: "${title}" — NH`, 'info');
+    logLine(':hourglass: Querying NH…');
     try {
       const allRawTitles = [title, ...altTitlesState].filter(Boolean);
       const parts = [];
@@ -171,7 +171,7 @@
       
       let finalResult = null;
       for (const q of uniqueQueries) {
-          logLine(`🔎 Query: ${q}`);
+          logLine(`:search: Query: ${q}`);
           const res = await fetch(`/api/nh/search?q=${encodeURIComponent(q)}`);
           if (res.ok) {
               const json = await res.json();
@@ -183,31 +183,31 @@
       }
 
       if (!finalResult) {
-        logLine('⚠️ No data found', 'err');
+        logLine(':triangle-alert: No data found', 'err');
         return;
       }
       
       const r = finalResult;
-      if (r.title) { document.getElementById('fTitle').value = r.title; logLine(`📝 Title: ${r.title}`, 'ok'); }
-      if (r.author) { document.getElementById('fAuthor').value = r.author; logLine(`✍️ Author: ${r.author}`, 'ok'); }
-      if (r.image) { document.getElementById('fThumb').value = r.image; previewThumb(); logLine('🖼️ Cover image updated', 'ok'); }
+      if (r.title) { document.getElementById('fTitle').value = r.title; logLine(`:type: Title: ${r.title}`, 'ok'); }
+      if (r.author) { document.getElementById('fAuthor').value = r.author; logLine(`:pen-line: Author: ${r.author}`, 'ok'); }
+      if (r.image) { document.getElementById('fThumb').value = r.image; previewThumb(); logLine(':image: Cover image updated', 'ok'); }
       if (r.tags && r.tags.length) {
         const existing = document.getElementById('fTags').value.split(',').map(t => t.trim()).filter(Boolean);
         const merged = [...new Set([...existing, ...r.tags])];
         document.getElementById('fTags').value = merged.join(', ');
         renderTagsPreview();
-        logLine(`🏷️ ${r.tags.length} tags applied`, 'ok');
+        logLine(`:tag: ${r.tags.length} tags applied`, 'ok');
       }
     } catch(e) {
-      logLine('❌ NHentai error: ' + e.message, 'err');
+      logLine(':circle-x: NH error: ' + e.message, 'err');
     }
   }
 
   async function lookupOnSite(site, title, entryId) {
     openLookupLog();
-    const siteName = site === 'anilist' ? 'AniList' : site === 'mangaupdates' ? 'MangaUpdates' : 'NHentai';
-    logLine(`🔍 "${title}" — ${siteName}`, 'info');
-    logLine('⏳ Looking up…');
+    const siteName = site === 'anilist' ? 'AniList' : site === 'mangaupdates' ? 'MangaUpdates' : 'NH';
+    logLine(`:search: "${title}" — ${siteName}`, 'info');
+    logLine(':hourglass: Looking up…');
     try {
       let result = null;
       if (site === 'nhentai') {
@@ -251,7 +251,7 @@
         
         // 3. Search sequentially
         for (const q of queries) {
-            logLine(`🔎 Query: ${q}`);
+            logLine(`:search: Query: ${q}`);
             const searchResp = await fetch(`/api/nh/search?q=${encodeURIComponent(q)}`);
             if (searchResp.ok) {
                 const json = await searchResp.json();
@@ -312,22 +312,22 @@
           }
         }
       }
-      if (!result) { logLine('⚠️ No results found', 'err'); return; }
-      if (result.title) logLine(`📝 Title: ${result.title}`, 'ok');
-      if (result.author) logLine(`✍️ Author: ${result.author}`, 'ok');
-      if (result.image) logLine('🖼️ Cover image found', 'ok');
-      if (result.tags.length) logLine(`🏷️ Tags: ${result.tags.slice(0,6).join(', ')}${result.tags.length > 6 ? '…' : ''}`, 'ok');
+      if (!result) { logLine(':triangle-alert: No results found', 'err'); return; }
+      if (result.title) logLine(`:type: Title: ${result.title}`, 'ok');
+      if (result.author) logLine(`:pen-line: Author: ${result.author}`, 'ok');
+      if (result.image) logLine(':image: Cover image found', 'ok');
+      if (result.tags.length) logLine(`:tag: Tags: ${result.tags.slice(0,6).join(', ')}${result.tags.length > 6 ? '…' : ''}`, 'ok');
       
-      // If it's NHentai, inject a link log and save the URL.
+      // If it's NH, inject a link log and save the URL.
       if (site === 'nhentai' && result.url) {
-          logLine(`🔗 Link: <a href="${result.url}" target="_blank" style="color:var(--accent)">${result.url}</a>`, 'ok');
+          logLine(':link: Link: ' + result.url, 'ok');
       }
       
       // Inject an Apply button into the log
       const applyBtn = document.createElement('button');
       applyBtn.className = 'btn btn-primary';
       applyBtn.style.cssText = 'margin-top:8px;font-size:0.78rem;padding:4px 14px';
-      applyBtn.textContent = '➕ Apply to entry';
+      applyBtn.innerHTML = iconText('plus', 'Apply to entry');
       applyBtn.onclick = async () => {
         const entry = entries.find(x => x.id === entryId);
         if (!entry) return;
@@ -365,16 +365,16 @@
           save();
           if (settings.cacheImages && entry.thumb) cacheThumb(entry.id, entry.thumb);
           renderEntries();
-          logLine(`✅ Applied: ${changes.join(', ')}`, 'ok');
+          logLine(`:circle-check: Applied: ${changes.join(', ')}`, 'ok');
           applyBtn.style.display = 'none';
         } else {
-          logLine('ℹ️ Entry already has all data.', 'info');
+          logLine(':info: Entry already has all data.', 'info');
           applyBtn.textContent = 'Already applied';
         }
       };
       document.getElementById('lookupLogBody').appendChild(applyBtn);
     } catch(e) {
-      logLine('❌ Error: ' + e.message, 'err');
+      logLine(':circle-x: Error: ' + e.message, 'err');
     }
   }
 
@@ -404,7 +404,10 @@
   function logLine(msg, type = '') {
     const el = document.createElement('div');
     el.className = 'log-line' + (type ? ' ' + type : '');
-    el.textContent = msg;
+    // a leading ":name: " becomes a Lucide icon; the rest stays plain text
+    const m = /^:([a-z0-9-]+): /.exec(msg);
+    if (m) { el.innerHTML = svgIcon(m[1]); el.append(' ' + msg.slice(m[0].length)); }
+    else el.textContent = msg;
     const body = document.getElementById('lookupLogBody');
     body.appendChild(el);
     body.scrollTop = body.scrollHeight;
@@ -419,8 +422,8 @@
       return;
     }
     openLookupLog();
-    logLine(`🔍 "${title}"`, 'info');
-    logLine('⏳ Querying AniList & MangaUpdates…');
+    logLine(`:search: "${title}"`, 'info');
+    logLine(':hourglass: Querying AniList & MangaUpdates…');
     const btn = document.getElementById('lookupTagsBtn');
     btn.disabled = true;
     try {
@@ -431,27 +434,27 @@
       const aniTags = aniRes.status === 'fulfilled' ? aniRes.value : [];
       const muTags  = muRes.status  === 'fulfilled' ? muRes.value  : [];
       if (aniRes.status === 'fulfilled')
-        logLine(aniTags.length ? `✅ AniList: ${aniTags.length} tags — ${aniTags.slice(0,5).join(', ')}${aniTags.length > 5 ? '…' : ''}` : '⚠️ AniList: no match', aniTags.length ? 'ok' : 'err');
+        logLine(aniTags.length ? `:circle-check: AniList: ${aniTags.length} tags — ${aniTags.slice(0,5).join(', ')}${aniTags.length > 5 ? '…' : ''}` : ':triangle-alert: AniList: no match', aniTags.length ? 'ok' : 'err');
       else
-        logLine('❌ AniList: request failed', 'err');
+        logLine(':circle-x: AniList: request failed', 'err');
       if (muRes.status === 'fulfilled')
-        logLine(muTags.length ? `✅ MangaUpdates: ${muTags.length} tags — ${muTags.slice(0,5).join(', ')}${muTags.length > 5 ? '…' : ''}` : '⚠️ MangaUpdates: no match', muTags.length ? 'ok' : 'err');
+        logLine(muTags.length ? `:circle-check: MangaUpdates: ${muTags.length} tags — ${muTags.slice(0,5).join(', ')}${muTags.length > 5 ? '…' : ''}` : ':triangle-alert: MangaUpdates: no match', muTags.length ? 'ok' : 'err');
       else
-        logLine('❌ MangaUpdates: request failed', 'err');
+        logLine(':circle-x: MangaUpdates: request failed', 'err');
       const fresh = [...aniTags, ...muTags];
       if (fresh.length) {
         const existing = document.getElementById('fTags').value.split(',').map(t => t.trim()).filter(Boolean);
         const merged = [...new Set([...existing, ...fresh])];
         document.getElementById('fTags').value = merged.join(', ');
         renderTagsPreview();
-        logLine(`➕ Applied ${fresh.length} tags (${merged.length} total)`, 'ok');
+        logLine(`:plus: Applied ${fresh.length} tags (${merged.length} total)`, 'ok');
         btn.disabled = false;
       } else {
-        logLine('⚠️ No tags found from either source', 'err');
+        logLine(':triangle-alert: No tags found from either source', 'err');
         btn.disabled = false;
       }
     } catch (e) {
-      logLine('❌ Unexpected error: ' + e.message, 'err');
+      logLine(':circle-x: Unexpected error: ' + e.message, 'err');
       btn.disabled = false;
     }
   }

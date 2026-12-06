@@ -36,7 +36,7 @@
     x.type = 'button';
     x.className = 'notice-close';
     x.setAttribute('aria-label', 'Dismiss');
-    x.textContent = '✕';
+    x.innerHTML = svgIcon('x');
     x.onclick = hideNotice;
     el.appendChild(x);
     el.classList.remove('hidden');
@@ -100,8 +100,8 @@
         btn.type = 'button';
         btn.className = 'btn btn-ghost';
         btn.textContent = 'Restore';
-        btn.onclick = () => {
-          if (confirm(`Replace your library with the ${s.count} entries saved at ${new Date(s.createdAt).toLocaleString()}?\nYour current library is saved as a restore point first.`)) {
+        btn.onclick = async () => {
+          if (await askConfirm(`Replace your library with the ${s.count} entries saved at ${new Date(s.createdAt).toLocaleString()}?\nYour current library is saved as a restore point first.`, { title: 'Restore library', confirmLabel: 'Restore', danger: true })) {
             undoToRestorePoint(s.id, 'Restored. The library you had a moment ago is saved as the newest restore point.');
           }
         };

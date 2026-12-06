@@ -4,8 +4,8 @@
     const safeImg = safeImgSrc(resolvedImg);
     const rThumb = document.getElementById('importResultThumb');
     rThumb.innerHTML = safeImg
-      ? `<img src="${safeImg}" onerror="this.parentElement.innerHTML='📖'" alt="cover" />`
-      : '📖';
+      ? `<img src="${safeImg}" onerror="coverFallback(this)" alt="cover" />`
+      : svgIcon('book-open');
     document.getElementById('importResultTitle').textContent = title || '(No title found)';
     const chapterSuffix = chaptersTotal != null ? ` · ${chaptersTotal} ch` : '';
     document.getElementById('importResultAuthor').textContent = author
@@ -42,6 +42,7 @@
     // Populate alt titles
     altTitlesState = [...(altTitles || [])];
     renderAltTitlesPreview();
+    updateMoreDetails();
   }
 
   // ── Keyboard ──

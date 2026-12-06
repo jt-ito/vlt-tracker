@@ -75,8 +75,8 @@
       label.append(cb, tagMgrEl('span', null, `${tag} `), tagMgrEl('span', 'settings-desc', `(${n})`));
       const actions = tagMgrEl('div', 'tagmgr-actions');
       actions.append(
-        tagMgrButton('Rename', () => { const to = prompt(`Rename "${tag}" to (an existing tag name merges them):`, tag); if (to) renameTag(tag, to); }),
-        tagMgrButton('Delete', () => { if (confirm(`Remove the tag "${tag}" from ${n} entr${n === 1 ? 'y' : 'ies'}?`)) deleteTag(tag); }),
+        tagMgrButton('Rename', async () => { const to = await askText(`Rename "${tag}" to (an existing tag name merges them):`, { title: 'Rename tag', value: tag, confirmLabel: 'Rename' }); if (to?.trim()) renameTag(tag, to); }),
+        tagMgrButton('Delete', async () => { if (await askConfirm(`Remove the tag "${tag}" from ${n} entr${n === 1 ? 'y' : 'ies'}?`, { title: 'Delete tag', confirmLabel: 'Remove', danger: true })) deleteTag(tag); }),
       );
       row.append(label, actions);
       body.appendChild(row);
@@ -91,11 +91,11 @@
     bar.textContent = n < 2 ? 'Merge selected…' : `Merge ${n} selected…`;
   }
 
-  function mergeSelectedTags() {
+  async function mergeSelectedTags() {
     const names = [..._tagSelected];
     if (names.length < 2) return;
-    const to = prompt(`Merge ${names.length} tags into one. New name:`, names[0]);
-    if (to) mergeTags(names, to);
+    const to = await askText(`Merge ${names.length} tags into one. New name:`, { title: 'Merge tags', value: names[0], confirmLabel: 'Merge' });
+    if (to?.trim()) mergeTags(names, to);
   }
 
   async function renameTag(from, to) { return mergeTags([from], to); }

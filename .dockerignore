@@ -3,3 +3,13 @@
 *.md
 *.log
 server-rs/target/
+data/
+tests/
+.agents/
+.env
+.env.*
+HANDOFF.md
+*.db
+*.db-*
+.DS_Store
+Thumbs.db

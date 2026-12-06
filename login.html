@@ -257,12 +257,13 @@
       margin-bottom: 22px;
       line-height: 1.5;
     }
+  .ico { width: 1em; height: 1em; vertical-align: -0.125em; flex-shrink: 0; }
   </style>
 </head>
 <body>
   <div class="card">
     <div class="logo">
-      <div class="logo-icon">📚</div>
+      <div class="logo-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6 4 14"/> <path d="M12 6v14"/> <path d="M8 8v12"/> <path d="M4 4v16"/></svg></div>
       <div class="logo-text">VLT <span>Tracker</span></div>
     </div>
 
@@ -287,7 +288,7 @@
                  autocomplete="current-password" required maxlength="72"
                  placeholder="••••••••" />
           <button type="button" class="eye-btn" id="eyeBtn"
-                  onclick="togglePw()" aria-label="Toggle password visibility">👁</button>
+                  onclick="togglePw()" aria-label="Toggle password visibility"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/> <circle cx="12" cy="12" r="3"/></svg></button>
         </div>
       </div>
       <div class="field" id="confirmField" style="display:none">
@@ -333,12 +334,14 @@
       }
     }
 
-    function togglePw() {
+    const EYE = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/> <circle cx="12" cy="12" r="3"/></svg>';
+  const EYE_OFF = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/> <path d="m2 2 20 20"/></svg>';
+  function togglePw() {
       const inp = document.getElementById('password');
       const btn = document.getElementById('eyeBtn');
       const show = inp.type === 'password';
       inp.type = show ? 'text' : 'password';
-      btn.textContent = show ? '🙈' : '👁';
+      btn.innerHTML = show ? EYE_OFF : EYE;
     }
 
     document.getElementById('authForm').addEventListener('submit', async (e) => {

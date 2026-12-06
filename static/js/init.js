@@ -47,7 +47,7 @@
       banner.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#dc2626;color:#ffffff;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 12px rgba(0,0,0,0.35);font-size:14px;font-weight:500;';
       banner.innerHTML = `
         <div style="display:flex;align-items:center;gap:10px;">
-          <span style="font-size:18px;">⚠️</span>
+          <span style="font-size:18px;">${svgIcon('triangle-alert')}</span>
           <span>Your session has expired. Please log in again to continue saving changes.</span>
         </div>
         <button style="background:#ffffff;color:#dc2626;border:none;padding:6px 16px;border-radius:6px;font-weight:700;cursor:pointer;font-size:13px;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'" onclick="window.location.href='/login'">Log In</button>

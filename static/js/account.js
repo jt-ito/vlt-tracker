@@ -92,7 +92,7 @@
   }
 
   async function deleteAccount(id, username) {
-    if (!confirm(`Delete account "${username}" and all their saved library data? This cannot be undone.`)) return;
+    if (!await askConfirm(`Delete account "${username}" and all their saved library data? This cannot be undone.`, { title: 'Delete account', confirmLabel: 'Delete', danger: true })) return;
     try {
       const r = await fetch(`/api/auth/users/${id}`, { method: 'DELETE' });
       if (r.ok) loadAccountsList();

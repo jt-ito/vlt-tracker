@@ -186,6 +186,23 @@
     return { title, author, image, description: desc, tags, altTitles, url };
   }
 
+  // Gallery pages on this site have no social-meta tags, so read the page markup directly.
+  async function tryHentaiFC(url) {
+    const m = url.match(/^https?:\/\/(?:www\.)?hentaifc\.com\/e\/(\d+)/i);
+    if (!m) return null;
+    const pageUrl = `https://hentaifc.com/e/${m[1]}`;
+    const html = await fetchViaServerProxy(pageUrl);
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const title = (doc.querySelector('#single_book h1.heading')?.textContent || '').trim();
+    if (!title) throw new Error('Gallery page not recognised');
+    const author = [...doc.querySelectorAll('#single_book .authors a.author')].map(a => a.textContent.trim()).filter(Boolean).join(', ');
+    const tags = [...doc.querySelectorAll('#single_book .genres a[href*="/tag/"]')].map(a => a.textContent.trim()).filter(Boolean);
+    const first = doc.querySelector('#single_book .thumbs img[data-src]')?.getAttribute('data-src') || '';
+    const image = /^https:\/\//i.test(first) ? `/api/proxy-img?url=${encodeURIComponent(first)}` : '';
+    // A gallery is one self-contained release
+    return { title, author, image, description: '', tags, altTitles: [], chaptersTotal: 1, url: pageUrl };
+  }
+
   async function tryNH(url) {
     // Match nhentai.net/g/<id>
     const m = url.match(/nhentai\.net\/g\/(\d+)/i);

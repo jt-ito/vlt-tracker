@@ -82,7 +82,7 @@
     input.value = '';
     if (!file) return;
     openLookupLog();
-    logLine(`📂 Reading ${file.name}…`, 'info');
+    logLine(`:folder-open: Reading ${file.name}…`, 'info');
     try {
       const candidates = parseListExport(await readExportFile(file));
       if (!candidates.length) throw new Error('No manga entries found in that file.');
@@ -101,8 +101,8 @@
         fresh.push(entry);
         idx.add(entry); // also catches duplicates inside the file itself
       }
-      if (!fresh.length) { logLine(`ℹ️ Nothing to import: all ${dupes} entries already exist.`, 'info'); return; }
-      if (!confirm(`Import ${fresh.length} new entr${fresh.length === 1 ? 'y' : 'ies'} from ${file.name}?\n${dupes} duplicate${dupes === 1 ? '' : 's'} will be skipped.`)) {
+      if (!fresh.length) { logLine(`:info: Nothing to import: all ${dupes} entries already exist.`, 'info'); return; }
+      if (!await askConfirm(`Import ${fresh.length} new entr${fresh.length === 1 ? 'y' : 'ies'} from ${file.name}?\n${dupes} duplicate${dupes === 1 ? '' : 's'} will be skipped.`, { title: 'Import entries', confirmLabel: 'Import' })) {
         logLine('Import cancelled.', 'info');
         return;
       }
@@ -111,10 +111,10 @@
       save();
       renderEntries();
       if (settings.cacheImages && typeof backfillImageCache === 'function') backfillImageCache();
-      logLine(`✅ Imported ${fresh.length} entr${fresh.length === 1 ? 'y' : 'ies'}, skipped ${dupes} duplicate${dupes === 1 ? '' : 's'}.`, 'ok');
+      logLine(`:circle-check: Imported ${fresh.length} entr${fresh.length === 1 ? 'y' : 'ies'}, skipped ${dupes} duplicate${dupes === 1 ? '' : 's'}.`, 'ok');
       offerUndo(restoreId, `Imported ${fresh.length} entr${fresh.length === 1 ? 'y' : 'ies'} from ${file.name}.`);
       if (fresh.some(e => !e.anilistId && !e.muId)) logLine('Tip: pull info from AniList or MangaUpdates on an entry to add covers, tags and ids.', 'info');
     } catch (e) {
-      logLine('❌ ' + e.message, 'err');
+      logLine(':circle-x: ' + e.message, 'err');
     }
   }

@@ -29,6 +29,7 @@
       if (!result) result = await tryAniList(rawUrl).catch(e => { if (e.unauthenticated) throw e; return null; });
       if (!result) result = await tryHitomi(rawUrl).catch(e => { if (e.notFound || e.unauthenticated) throw e; return null; });
       if (!result) result = await tryAtsu(rawUrl).catch(e => { if (e.notFound || e.unauthenticated) throw e; return null; });
+      if (!result) result = await tryHentaiFC(rawUrl).catch(e => { if (e.cfDetected || e.unauthenticated) throw e; return null; });
 
       // Use session cache to skip approaches that are known to fail for this host.
       const _cachedMode = _getCachedFetchMode(rawUrl);
@@ -67,7 +68,7 @@
       statusEl.classList.add('hidden');
       if (err.unauthenticated) {
         statusEl.classList.remove('hidden');
-        statusText.innerHTML = '⚠️ <strong>Session expired.</strong> Please <a href="/login" style="color:var(--accent,#6366f1);text-decoration:underline;">log in again</a>.';
+        statusText.innerHTML = svgIcon('triangle-alert') + ' <strong>Session expired.</strong> Please <a href="/login" style="color:var(--accent,#6366f1);text-decoration:underline;">log in again</a>.';
         btn.disabled = false;
         btn.textContent = 'Log In';
         btn.onclick = () => { window.location.href = '/login'; };
@@ -75,7 +76,7 @@
         setTimeout(() => { window.location.href = '/login'; }, 1500);
       } else if (err.notFound) {
         statusEl.classList.remove('hidden');
-        statusText.textContent = '❌ Gallery not found — this ID does not exist on NH';
+        statusText.innerHTML = iconText('circle-x', 'Gallery not found — this ID does not exist on NH');
         btn.disabled = false;
         btn.textContent = 'Retry';
         btn.onclick = () => scrapeUrl();
@@ -93,7 +94,7 @@
         }, 800);
       } else {
         statusEl.classList.remove('hidden');
-        statusText.textContent = '❌ ' + err.message;
+        statusText.innerHTML = iconText('circle-x', err.message);
         btn.disabled = false;
         btn.textContent = 'Retry';
         btn.onclick = () => scrapeUrl();

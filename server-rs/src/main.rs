@@ -266,6 +266,8 @@ const STATIC_FILES: &[(&str, &str)] = &[
     ("js/stats.js", include_str!("../../static/js/stats.js")),
     ("js/exports.js", include_str!("../../static/js/exports.js")),
     ("js/a11y.js", include_str!("../../static/js/a11y.js")),
+    ("js/icons.js", include_str!("../../static/js/icons.js")),
+    ("js/dialog.js", include_str!("../../static/js/dialog.js")),
     ("js/modal.js", include_str!("../../static/js/modal.js")),
     ("js/dedupe.js", include_str!("../../static/js/dedupe.js")),
     ("js/render.js", include_str!("../../static/js/render.js")),
@@ -430,7 +432,7 @@ async fn main() {
             60,
         ),
         safe: net::safe_client(),
-        web: reqwest::Client::builder().pool_idle_timeout(std::time::Duration::from_secs(20)).tcp_keepalive(std::time::Duration::from_secs(30)).build().expect("http client"),
+        web: reqwest::Client::builder().pool_idle_timeout(std::time::Duration::from_secs(20)).tcp_keepalive(std::time::Duration::from_secs(30)).connect_timeout(std::time::Duration::from_secs(9)).build().expect("http client"),
         cf: Mutex::new(HashMap::new()),
         dummy_hash,
     });

@@ -112,13 +112,13 @@
     if (!silent) openLookupLog();
     if (!targets.length) {
       log(ids
-        ? 'ℹ️ No AniList or MangaUpdates id stored for this entry. Use the AniList / MangaUpd button to pull info first.'
-        : 'ℹ️ No entries have an AniList or MangaUpdates id yet. Pull info from AniList or MangaUpdates first.', 'info');
+        ? ':info: No AniList or MangaUpdates id stored for this entry. Use the AniList / MangaUpd button to pull info first.'
+        : ':info: No entries have an AniList or MangaUpdates id yet. Pull info from AniList or MangaUpdates first.', 'info');
       return;
     }
     _progressSyncRunning = true;
     const restoreId = !silent && targets.length > 1 ? await takeRestorePoint('Before syncing totals & status') : null;
-    log(`🔄 Refreshing ${targets.length} entr${targets.length === 1 ? 'y' : 'ies'}…`, 'info');
+    log(`:refresh-cw: Refreshing ${targets.length} entr${targets.length === 1 ? 'y' : 'ies'}…`, 'info');
     let changed = 0, failed = 0;
     const newlyReleased = [];
     try {
@@ -129,7 +129,7 @@
           const part = await fetchAniListMedia(aniIds.slice(i, i + 50));
           part.forEach((v, k) => media.set(k, v));
         } catch (e) {
-          log('❌ AniList: ' + e.message, 'err');
+          log(':circle-x: AniList: ' + e.message, 'err');
         }
       }
       for (const entry of targets) {
@@ -148,7 +148,7 @@
             await new Promise(r => setTimeout(r, 400)); // be polite to the MangaUpdates API
           } catch (e) {
             if (e.unauthenticated) { handleSessionExpired(); break; }
-            log(`❌ ${entry.title}: ${e.message}`, 'err');
+            log(`:circle-x: ${entry.title}: ${e.message}`, 'err');
             failed++;
           }
         }
@@ -156,7 +156,7 @@
         const changes = applyRemoteInfo(entry, remoteInfo(m, series));
         if (changes.length) {
           changed++;
-          log(`✅ ${entry.title}: ${changes.join(', ')}`, 'ok');
+          log(`:circle-check: ${entry.title}: ${changes.join(', ')}`, 'ok');
           if (newChapterCount(entry) > before) newlyReleased.push(entry.title);
         }
       }

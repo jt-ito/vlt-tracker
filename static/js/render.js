@@ -44,14 +44,14 @@
     const cached = imageCacheMap.get(storeKey(entry.id));
     if (cached) {
       const safe = safeImgSrc(cached);
-      if (safe) return `<img src="${safe}" onerror="this.parentElement.innerHTML='📖'" alt="cover" />`;
+      if (safe) return `<img src="${safe}" onerror="coverFallback(this)" alt="cover" />`;
     }
     if (entry.thumb) {
       const src = entry.thumb;
       const safe = safeImgSrc(src);
-      if (safe) return `<img src="${safe}" onerror="this.parentElement.innerHTML='📖'" alt="cover" />`;
+      if (safe) return `<img src="${safe}" onerror="coverFallback(this)" alt="cover" />`;
     }
-    return '📖';
+    return svgIcon('book-open');
   }
 
   function statusPill(status, extraClass = '') {
@@ -87,7 +87,7 @@
       return `<button class="tf-pill ${cls}" onclick="cycleTagFilter(${escHtml(JSON.stringify(tag))})">${escHtml(tag)}</button>`;
     }).join('');
     panel.innerHTML = pillsHtml +
-      `<button class="tf-clear-pill" onclick="clearTagFilters()" title="Clear all filters">✕ Clear</button>`;
+      `<button class="tf-clear-pill" onclick="clearTagFilters()" title="Clear all filters">${svgIcon('x')} Clear</button>`;
   }
 
   // Rebuild pills in-place without closing the panel
@@ -204,7 +204,7 @@
     if (filtered.length === 0) {
       container.innerHTML = `
         <div class="empty-state">
-          <div class="empty-icon">📭</div>
+          <div class="empty-icon">${svgIcon('inbox')}</div>
           <div class="empty-title">${entries.length === 0 ? 'Your list is empty' : 'No matches found'}</div>
           <div class="empty-sub">${entries.length === 0 ? 'Click "+ Add Entry" to get started.' : 'Try adjusting your search or filter.'}</div>
         </div>`;
@@ -249,20 +249,20 @@
             ${progressLabel(e) ? `<span class="progress-text">${progressLabel(e)}</span>` : ''}
             ${settings.showLinks !== false && e.link ? `<a class="entry-link" href="${safeHref(e.link)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${escHtml(e.link)}</a>` : ''}
           </div>
-          ${e.notes ? `<div class="notes-preview">💬 ${escHtml(e.notes)}</div>` : ''}
+          ${e.notes ? `<div class="notes-preview">${svgIcon('message-square')} ${escHtml(e.notes)}</div>` : ''}
           ${e.tags?.length ? `<div class="entry-tags">${e.tags.slice(0,8).map(t => `<span class="tag-pill">${escHtml(t)}</span>`).join('')}</div>` : ''}
         </div>
         <div class="entry-site-btns" onclick="event.stopPropagation()">
           <button class="btn-site" onclick="lookupOnSite('anilist', ${escHtml(JSON.stringify(e.title))}, ${escHtml(JSON.stringify(e.id))})" title="Lookup on AniList">
-            <img class="site-logo" src="https://anilist.co/img/icons/favicon-32x32.png" onerror="this.replaceWith('🟣')" alt="AniList" />
+            <img class="site-logo" src="https://anilist.co/img/icons/favicon-32x32.png" onerror="siteLogoFallback(this)" alt="AniList" />
             <span class="site-label">AniList</span>
           </button>
           <button class="btn-site btn-site-open" onclick="openAniList(${e.anilistId || 'null'}, ${escHtml(JSON.stringify(e.title))}, ${escHtml(JSON.stringify(e.link || ''))})" title="Open this title's AniList page in a new tab (searches AniList if it isn't linked yet)">
-            <img class="site-logo" src="https://anilist.co/img/icons/favicon-32x32.png" onerror="this.replaceWith('🟣')" alt="" />
-            <span class="site-label">Open ↗</span>
+            <img class="site-logo" src="https://anilist.co/img/icons/favicon-32x32.png" onerror="siteLogoFallback(this)" alt="" />
+            <span class="site-label">Open ${svgIcon('external-link')}</span>
           </button>
           <button class="btn-site" onclick="syncProgress([${escHtml(JSON.stringify(e.id))}])" title="Refresh chapter / volume totals and publication status from AniList / MangaUpdates">
-            <span class="site-glyph">↻</span>
+            <span class="site-glyph">${svgIcon('rotate-cw')}</span>
             <span class="site-label">Sync</span>
           </button>
           <button class="btn-site" onclick="lookupOnSite('mangaupdates', ${escHtml(JSON.stringify(e.title))}, ${escHtml(JSON.stringify(e.id))})" title="Lookup on MangaUpdates">

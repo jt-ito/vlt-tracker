@@ -40,8 +40,13 @@ fn jerr(code: u16, msg: impl Into<String>) -> Response {
 }
 
 fn upstream_err(e: &reqwest::Error) -> Response {
-    log("warn", format_args!("upstream error url={} err={e}", e.url().map(|u| u.host_str().unwrap_or("?").to_string() + u.path()).unwrap_or_default()));
+    log("warn", format_args!("upstream error url={} err={e} cause={}", e.url().map(|u| u.host_str().unwrap_or("?").to_string() + u.path()).unwrap_or_default(), error_causes(e)));
     if e.is_timeout() { jerr(504, "Request timed out") } else { jerr(502, e.to_string()) }
+}
+
+/// reqwest only prints "error sending request"; the reason (DNS, connect, TLS, timeout) is further down the chain.
+fn error_causes(e: &dyn std::error::Error) -> String {
+    std::iter::successors(e.source(), |e| e.source()).map(|e| e.to_string()).collect::<Vec<_>>().join(": ")
 }
 
 fn host_of(url: &str) -> String {
@@ -133,11 +138,17 @@ pub async fn proxy(State(st): State<S>, Query(q): Query<HashMap<String, String>>
     if !is_safe_url(url).await {
         return (StatusCode::BAD_REQUEST, "Invalid or restricted URL").into_response();
     }
-    let headers = vec![
-        h("User-Agent", UA),
-        h("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8"),
-        h("Accept-Language", "en-US,en;q=0.9"),
-    ];
+    // The MangaDex API answers a browser User-Agent with an HTML "browser verification" page;
+    // a plain descriptive client string gets the JSON.
+    let headers = if host_of(url) == "api.mangadex.org" {
+        vec![h("User-Agent", &mu_ua()), h("Accept", "application/json")]
+    } else {
+        vec![
+            h("User-Agent", UA),
+            h("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8"),
+            h("Accept-Language", "en-US,en;q=0.9"),
+        ]
+    };
     let resp = match safe_fetch(&st.safe, url, FetchOpts::get(headers.clone(), 12_000, 5 * 1024 * 1024)).await {
         Ok(r) => r,
         Err(e) => return fetch_err_text(url, e),
@@ -160,6 +171,14 @@ pub async fn proxy(State(st): State<S>, Query(q): Query<HashMap<String, String>>
         r.headers_mut().insert(k, v.parse().unwrap());
     }
     r
+}
+
+fn sniff_image(b: &[u8]) -> Option<&'static str> {
+    if b.starts_with(&[0xFF, 0xD8, 0xFF]) { Some("image/jpeg") }
+    else if b.starts_with(&[0x89, b'P', b'N', b'G', 0x0D, 0x0A, 0x1A, 0x0A]) { Some("image/png") }
+    else if b.starts_with(b"GIF8") { Some("image/gif") }
+    else if b.len() > 12 && &b[..4] == b"RIFF" && &b[8..12] == b"WEBP" { Some("image/webp") }
+    else { None }
 }
 
 pub async fn proxy_img(State(st): State<S>, Query(q): Query<HashMap<String, String>>) -> Response {
@@ -187,7 +206,9 @@ pub async fn proxy_img(State(st): State<S>, Query(q): Query<HashMap<String, Stri
     } else {
         format!("{}/", url::Url::parse(url).map(|u| u.origin().ascii_serialization()).unwrap_or_default())
     };
-    let headers = vec![h("User-Agent", UA), h("Accept", "image/avif,image/webp,image/apng,image/*,*/*;q=0.8"), h("Referer", &referer)];
+    // MangaDex redirects browser-style user agents to a verification page; a plain client string gets the image.
+    let ua = if host_of(url).ends_with("mangadex.org") { mu_ua() } else { UA.to_string() };
+    let headers = vec![h("User-Agent", &ua), h("Accept", "image/avif,image/webp,image/apng,image/*,*/*;q=0.8"), h("Referer", &referer)];
     let resp = match safe_fetch(&st.safe, url, FetchOpts::get(headers, 15_000, 15 * 1024 * 1024)).await {
         Ok(r) => r,
         Err(e) => return fetch_err_text(url, e),
@@ -196,9 +217,13 @@ pub async fn proxy_img(State(st): State<S>, Query(q): Query<HashMap<String, Stri
     if !resp.ok() {
         return (StatusCode::from_u16(resp.status).unwrap_or(StatusCode::BAD_GATEWAY), "Upstream error").into_response();
     }
-    let ct = resp.headers.get("content-type").and_then(|v| v.to_str().ok()).unwrap_or("").to_string();
+    let mut ct = resp.headers.get("content-type").and_then(|v| v.to_str().ok()).unwrap_or("").to_string();
     if !ct.to_ascii_lowercase().starts_with("image/") {
-        return (StatusCode::UNSUPPORTED_MEDIA_TYPE, "Not an image").into_response();
+        // Some CDNs serve images as application/octet-stream: trust the file signature instead.
+        match sniff_image(&resp.body) {
+            Some(t) => ct = t.to_string(),
+            None => return (StatusCode::UNSUPPORTED_MEDIA_TYPE, "Not an image").into_response(),
+        }
     }
     {
         let (d, u, c, b) = (cache_dir, url.clone(), ct.clone(), resp.body.clone());
@@ -564,6 +589,14 @@ pub async fn nh_search(State(st): State<S>, Extension(sess): Extension<Sess>, Qu
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn image_signatures_are_recognised() {
+        assert_eq!(sniff_image(&[0xFF, 0xD8, 0xFF, 0xE0, 0]), Some("image/jpeg"));
+        assert_eq!(sniff_image(&[0x89, b'P', b'N', b'G', 0x0D, 0x0A, 0x1A, 0x0A, 0]), Some("image/png"));
+        assert_eq!(sniff_image(b"RIFF\0\0\0\0WEBPVP8 "), Some("image/webp"));
+        assert_eq!(sniff_image(b"<html>not an image</html>"), None);
+    }
 
     #[test]
     fn cloudflare_detection() {

@@ -139,7 +139,7 @@
   }
 
   async function clearImageCache() {
-    if (!confirm('Clear all cached images? Thumbnails will reload from the internet when entries are displayed.')) return;
+    if (!await askConfirm('Clear all cached images? Thumbnails will reload from the internet when entries are displayed.', { title: 'Clear image cache', confirmLabel: 'Clear' })) return;
     try {
       const db = await _openIDB();
       const prefix = storeKey('');
@@ -176,7 +176,7 @@
     const btn = document.getElementById('backfillCacheBtn');
     const uncached = entries.filter(e => e.thumb && !imageCacheMap.has(storeKey(e.id)));
     if (!uncached.length) {
-      if (btn) { btn.textContent = 'All up to date ✓'; setTimeout(() => { btn.textContent = 'Cache Missing'; _backfillRunning = false; }, 2000); }
+      if (btn) { btn.textContent = 'All up to date'; setTimeout(() => { btn.textContent = 'Cache Missing'; _backfillRunning = false; }, 2000); }
       else _backfillRunning = false;
       return;
     }

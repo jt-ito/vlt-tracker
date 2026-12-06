@@ -112,6 +112,7 @@ pub fn safe_client() -> reqwest::Client {
         .no_proxy()
         .pool_idle_timeout(Duration::from_secs(20)) // drop idle sockets before NAT/containers silently kill them
         .tcp_keepalive(Duration::from_secs(30))
+        .connect_timeout(Duration::from_secs(9)) // split across resolved addresses, so one dead IP is skipped
         .build()
         .expect("safe client")
 }

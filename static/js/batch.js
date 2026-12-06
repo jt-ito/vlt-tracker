@@ -75,6 +75,7 @@
     if (!result) result = await tryAniList(rawUrl).catch(e => { if (e.unauthenticated) throw e; return null; });
     if (!result) result = await tryHitomi(rawUrl).catch(e => { if (e.notFound || e.unauthenticated) throw e; return null; });
     if (!result) result = await tryAtsu(rawUrl).catch(e => { if (e.notFound || e.unauthenticated) throw e; return null; });
+    if (!result) result = await tryHentaiFC(rawUrl).catch(e => { if (e.cfDetected || e.unauthenticated) throw e; return null; });
     if (!result) {
       const html = await fetchViaProxy(rawUrl, dummy);
       result = { ...parseHtmlMeta(html), url: rawUrl };
@@ -164,7 +165,7 @@
       document.getElementById('batchProgressFill').style.width = (i / lines.length * 100) + '%';
       document.getElementById('batchProgressText').textContent = `${i + 1} / ${lines.length}`;
 
-      const logEl = batchLogItem('⏳', `<strong>${escHtml(displayInput)}</strong>`);
+      const logEl = batchLogItem(svgIcon('hourglass'), `<strong>${escHtml(displayInput)}</strong>`);
 
       try {
         const result = (isUrl || isSauceCode)
@@ -174,7 +175,7 @@
         const title = result.title || input;
         // Skip if the fetch returned nothing useful (no title, url, or image)
         if (!result.title && !result.url && !result.image) {
-          logEl.querySelector('.batch-log-icon').textContent = '⚠️';
+          logEl.querySelector('.batch-log-icon').innerHTML = svgIcon('triangle-alert');
           logEl.querySelector('.batch-log-text').innerHTML = `Skipped (no data found): <span style="opacity:0.6">${escHtml(displayInput)}</span>`;
           skipped++;
           continue;
@@ -182,7 +183,7 @@
         const isDupe = !!findDuplicate({ title, altTitles: result.altTitles, link: result.url }, null, dupIdx);
 
         if (isDupe) {
-          logEl.querySelector('.batch-log-icon').textContent = '⚠️';
+          logEl.querySelector('.batch-log-icon').innerHTML = svgIcon('triangle-alert');
           logEl.querySelector('.batch-log-text').innerHTML = `Skipped (duplicate): <strong>${escHtml(title)}</strong>`;
           skipped++;
         } else {
@@ -206,7 +207,7 @@
             dupIdx.add(entry);
             save();
             if (settings.cacheImages && entry.thumb) cacheThumb(entry.id, entry.thumb);
-            logEl.querySelector('.batch-log-icon').textContent = '✅';
+            logEl.querySelector('.batch-log-icon').innerHTML = svgIcon('circle-check');
             logEl.querySelector('.batch-log-text').innerHTML = `Added: <strong>${escHtml(title)}</strong>`;
             added++;
           }
@@ -214,17 +215,17 @@
       } catch (err) {
         if (err.unauthenticated) {
           handleSessionExpired();
-          logEl.querySelector('.batch-log-icon').textContent = '⚠️';
+          logEl.querySelector('.batch-log-icon').innerHTML = svgIcon('triangle-alert');
           logEl.querySelector('.batch-log-text').innerHTML = `Session expired — stopped at <span style="opacity:0.6">${escHtml(displayInput)}</span>. Please log in again.`;
           failed++;
           batchAborted = true;
           break;
         }
-        const icon = err.cfDetected ? '🛡️' : '❌';
+        const iconHtml = err.cfDetected ? svgIcon('shield-alert') : svgIcon('circle-x');
         const msg = err.cfDetected ? 'Cloudflare protected — skipped'
           : err.notFound ? `Not found (404) — skipped`
           : `Failed: ${escHtml(err.message)}`;
-        logEl.querySelector('.batch-log-icon').textContent = icon;
+        logEl.querySelector('.batch-log-icon').innerHTML = iconHtml;
         logEl.querySelector('.batch-log-text').innerHTML = `${msg} <span style="opacity:0.6">${escHtml(displayInput)}</span>`;
         failed++;
       }

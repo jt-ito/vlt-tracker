@@ -20,27 +20,27 @@
 
 <!-- ══ Header ══ -->
 <header>
-  <button class="btn-icon menu-toggle" onclick="toggleSidebar()" aria-label="Filters and sorting" aria-controls="sidebar" aria-expanded="false" title="Filters and sorting">☰</button>
-  <span class="logo">📚<span class="hide-xs"> MangaList</span></span>
+  <button class="btn-icon menu-toggle" onclick="toggleSidebar()" aria-label="Filters and sorting" aria-controls="sidebar" aria-expanded="false" title="Filters and sorting"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/> <line x1="4" x2="20" y1="6" y2="6"/> <line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+  <span class="logo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6 4 14"/> <path d="M12 6v14"/> <path d="M8 8v12"/> <path d="M4 4v16"/></svg><span class="hide-xs"> MangaList</span></span>
   <div class="header-actions">
     <span id="headerUsername" class="hide-sm" style="font-size:0.8rem;color:var(--text-muted);padding:0 4px 0 0;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
-    <button class="btn btn-ghost" onclick="doLogout()" title="Log out" style="font-size:0.8rem;padding:5px 10px;margin-right:4px">↪<span class="hide-sm"> Log out</span></button>
-    <button class="btn btn-icon" onclick="openSettings()" title="Settings" style="font-size:1.1rem">⚙️</button>
+    <button class="btn btn-ghost" onclick="doLogout()" title="Log out" style="font-size:0.8rem;padding:5px 10px;margin-right:4px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/> <polyline points="16 17 21 12 16 7"/> <line x1="21" x2="9" y1="12" y2="12"/></svg><span class="hide-sm"> Log out</span></button>
+    <button class="btn btn-icon" onclick="openSettings()" title="Settings" style="font-size:1.1rem"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/> <circle cx="12" cy="12" r="3"/></svg></button>
     <div class="split-btn-group" id="splitBtnGroup">
-      <button class="btn btn-primary split-main" onclick="openModal()">＋<span class="hide-sm"> Add Entry</span></button><button class="split-arrow" onclick="toggleImportMenu(event)" title="More options">▾</button>
+      <button class="btn btn-primary split-main" onclick="openModal()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="M12 5v14"/></svg><span class="hide-sm"> Add Entry</span></button><button class="split-arrow" onclick="toggleImportMenu(event)" title="More options"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="import-dropdown hidden" id="importDropdown">
-        <button class="import-menu-item" onclick="closeImportMenu(); openModal()">✏️ Add manually</button>
-        <button class="import-menu-item" onclick="closeImportMenu(); openImportModal()">🔗 Import from link</button>
+        <button class="import-menu-item" onclick="closeImportMenu(); openModal()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/> <path d="m15 5 4 4"/></svg> Add manually</button>
+        <button class="import-menu-item" onclick="closeImportMenu(); openImportModal()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Import from link</button>
         <div class="import-menu-divider"></div>
-        <button class="import-menu-item" onclick="closeImportMenu(); openSauceModal()" title="The Numbers, Mason, What Do They Mean?">🌶️ &ldquo;Sauce&rdquo;</button>
+        <button class="import-menu-item" onclick="closeImportMenu(); openSauceModal()" title="The Numbers, Mason, What Do They Mean?"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> &ldquo;Sauce&rdquo;</button>
         <div class="import-menu-divider"></div>
-        <button class="import-menu-item" onclick="closeImportMenu(); openBatchImport()">📥 Bulk Import</button>
-        <button class="import-menu-item" onclick="closeImportMenu(); document.getElementById('listExportInput').click()" title="MyAnimeList or AniList list export (.xml, .xml.gz or AniList .json)">📚 Import MAL / AniList list</button>
-        <button class="import-menu-item" onclick="closeImportMenu(); syncProgress()" title="Refresh chapter / volume totals and publication status for every entry with an AniList or MangaUpdates id">🔄 Sync totals &amp; status</button>
-        <button class="import-menu-item" onclick="closeImportMenu(); openTagManager()">🏷️ Manage tags</button>
-        <button class="import-menu-item" onclick="closeImportMenu(); openStats()">📊 Statistics</button>
-        <button class="import-menu-item" onclick="closeImportMenu(); exportEntries()">📤 Export All</button>
-        <button class="import-menu-item" onclick="closeImportMenu(); exportMalXml()" title="MyAnimeList-format XML that MyAnimeList and AniList can import (entries with a MAL id)">📤 Export as MAL XML</button>
+        <button class="import-menu-item" onclick="closeImportMenu(); openBatchImport()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/> <polyline points="7 10 12 15 17 10"/> <line x1="12" x2="12" y1="15" y2="3"/></svg> Bulk Import</button>
+        <button class="import-menu-item" onclick="closeImportMenu(); document.getElementById('listExportInput').click()" title="MyAnimeList or AniList list export (.xml, .xml.gz or AniList .json)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6 4 14"/> <path d="M12 6v14"/> <path d="M8 8v12"/> <path d="M4 4v16"/></svg> Import MAL / AniList list</button>
+        <button class="import-menu-item" onclick="closeImportMenu(); syncProgress()" title="Refresh chapter / volume totals and publication status for every entry with an AniList or MangaUpdates id"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/> <path d="M21 3v5h-5"/> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/> <path d="M8 16H3v5"/></svg> Sync totals &amp; status</button>
+        <button class="import-menu-item" onclick="closeImportMenu(); openTagManager()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/> <circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg> Manage tags</button>
+        <button class="import-menu-item" onclick="closeImportMenu(); openStats()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" x2="18" y1="20" y2="10"/> <line x1="12" x2="12" y1="20" y2="4"/> <line x1="6" x2="6" y1="20" y2="14"/></svg> Statistics</button>
+        <button class="import-menu-item" onclick="closeImportMenu(); exportEntries()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/> <polyline points="17 8 12 3 7 8"/> <line x1="12" x2="12" y1="3" y2="15"/></svg> Export All</button>
+        <button class="import-menu-item" onclick="closeImportMenu(); exportMalXml()" title="MyAnimeList-format XML that MyAnimeList and AniList can import (entries with a MAL id)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/> <polyline points="17 8 12 3 7 8"/> <line x1="12" x2="12" y1="3" y2="15"/></svg> Export as MAL XML</button>
         <input type="file" id="listExportInput" accept=".xml,.gz,.json" style="display:none" onchange="importListExport(this)" />
       </div>
     </div>
@@ -112,7 +112,7 @@
   <main id="main" tabindex="-1">
     <div class="toolbar">
       <div class="search-wrap">
-        <span class="search-icon">🔍</span>
+        <span class="search-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/> <path d="m21 21-4.3-4.3"/></svg></span>
         <input type="text" id="searchInput" placeholder="Search titles, authors…" oninput="this.closest('.search-wrap').classList.toggle('has-value',this.value.length>0);renderEntries()" />
         <button class="search-clear" title="Clear search" onclick="document.getElementById('searchInput').value='';this.closest('.search-wrap').classList.remove('has-value');renderEntries();document.getElementById('searchInput').focus()">&#x2715;</button>
       </div>
@@ -126,10 +126,10 @@
       </div>
 
       <div class="view-toggles">
-        <button class="btn-icon" title="Detail List" onclick="setView('list', this)">☰</button>
-        <button class="btn-icon" title="Compact List" onclick="setView('compact', this)">≡</button>
-        <button class="btn-icon active" title="Thumbnails" onclick="setView('grid', this)">⊞</button>
-        <button class="btn-icon" title="Links" onclick="setView('links', this)">🔗</button>
+        <button class="btn-icon" title="Detail List" onclick="setView('list', this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h.01"/> <path d="M3 18h.01"/> <path d="M3 6h.01"/> <path d="M8 12h13"/> <path d="M8 18h13"/> <path d="M8 6h13"/></svg></button>
+        <button class="btn-icon" title="Compact List" onclick="setView('compact', this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18"/> <path d="M3 18h18"/> <path d="M3 6h18"/></svg></button>
+        <button class="btn-icon active" title="Thumbnails" onclick="setView('grid', this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/> <rect width="7" height="7" x="14" y="3" rx="1"/> <rect width="7" height="7" x="14" y="14" rx="1"/> <rect width="7" height="7" x="3" y="14" rx="1"/></svg></button>
+        <button class="btn-icon" title="Links" onclick="setView('links', this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
       </div>
     </div>
 
@@ -146,98 +146,41 @@
   <div class="modal" role="dialog" aria-modal="true">
     <div class="modal-header">
       <span class="modal-title" id="modalTitle">Add Entry</span>
-      <button class="modal-close" onclick="closeModal()">✕</button>
+      <button class="modal-close" onclick="closeModal()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button>
     </div>
 
-    <div class="modal-body">
+    <div class="modal-body entry-form">
 
       <!-- Dupe warning -->
       <div class="dupe-warning hidden" id="dupeWarning">
-        <span>⚠️</span>
+        <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/> <path d="M12 9v4"/> <path d="M12 17h.01"/></svg></span>
         <div class="dupe-info">
           <strong>Possible duplicate detected</strong>
           <span id="dupeDetail"></span>
         </div>
       </div>
 
-      <!-- Title & Author -->
-      <div class="field-row">
-        <div class="field suggest-wrap">
+      <!-- Cover, title, author -->
+      <div class="entry-head">
+        <button type="button" class="entry-cover" onclick="openMoreDetails('fThumb')" title="Change cover image" aria-label="Change cover image">
+          <div class="thumb-preview" id="thumbPreview"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/> <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></div>
+        </button>
+        <div class="entry-head-fields">
+          <div class="field suggest-wrap">
           <label for="fTitle">Title *</label>
           <input type="text" id="fTitle" placeholder="Manga / Manhwa name" autocomplete="off" oninput="onTitleInput()" onkeydown="titleKeydown(event)" onblur="setTimeout(hideSuggestions, 150)" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="titleSuggest" />
           <div class="suggest hidden" id="titleSuggest" role="listbox" aria-label="Matches on AniList"></div>
         </div>
-        <div class="field">
+          <div class="field">
           <label>Author</label>
           <input type="text" id="fAuthor" placeholder="Author name" />
         </div>
-      </div>
-
-      <!-- Alternative Titles -->
-      <div class="field" id="altTitlesField">
-        <label style="margin-bottom:6px">Alternative Titles <span style="font-size:0.72rem;color:var(--text-muted);font-weight:400">— also searched, useful for finding by JP/EN/native title</span></label>
-        <div style="display:flex;gap:6px;margin-bottom:6px">
-          <input type="text" id="fAltTitleInput" placeholder="Type a title and press Enter to add…" style="flex:1" onkeydown="altTitleKeydown(event)" autocomplete="off" />
-          <button type="button" class="btn btn-ghost" onclick="addAltTitle()" style="flex-shrink:0;padding:6px 12px">Add</button>
-        </div>
-        <div id="altTitlesPreview" style="display:flex;flex-wrap:wrap;gap:4px;min-height:20px"></div>
-      </div>
-
-      <!-- Tags -->
-      <div class="field">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;flex-wrap:wrap">
-          <label style="margin-bottom:0">Tags</label>
-          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-            <button class="btn-site" id="openAniListBtn" onclick="lookupFromAniList()" title="Fetch tags from AniList">
-              <img class="site-logo" src="https://anilist.co/img/icons/favicon-32x32.png" onerror="this.replaceWith('🟣')" alt="AniList" />
-              <span class="site-label">AniList</span>
-            </button>
-            <button type="button" class="btn-site btn-site-open" onclick="openAniList(anilistIdState, document.getElementById('fTitle').value, document.getElementById('fLink').value)" title="Open this title's AniList page in a new tab (searches AniList if it isn't linked yet)">
-              <img class="site-logo" src="https://anilist.co/img/icons/favicon-32x32.png" onerror="this.replaceWith('🟣')" alt="" />
-              <span class="site-label">Open ↗</span>
-            </button>
-            <button class="btn-site" id="openMUBtn" onclick="lookupFromMangaUpdates()" title="Fetch tags from MangaUpdates">
-              <img class="site-logo" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fencrypted-tbn0.gstatic.com%2Fimages%3Fq%3Dtbn%3AANd9GcQ8HPq8qdXYifvxu8XdsbuSiE4vjlLYw4k8kg%26s&f=1&nofb=1&ipt=67a46636722a9f680f9045b6fcaeeb7fe531f49d12494b4f03fd638bf1b31d08" onerror="this.style.display='none'" alt="MangaUpdates" style="border-radius:3px" />
-              <span class="site-label">MangaUpd</span>
-            </button>
-            <button class="btn-site" id="openNHBtn" onclick="lookupFromNH()" title="Fetch tags from NH">
-              <img class="site-logo nh-logo" src="/static/img/nh-logo.svg" alt="NH" />
-              <span class="site-label">NH</span>
-            </button>
-            <button class="btn btn-ghost" id="lookupTagsBtn" onclick="lookupTags()" style="font-size:0.78rem;padding:3px 10px;height:56px;border-radius:12px">🔍<br><span style="font-size:0.6rem">Lookup<br>Tags</span></button>
-          </div>
-        </div>
-        <input type="hidden" id="fTags" />
-        <div class="tags-preview" id="tagsPreview"><span class="tags-empty">No tags yet — click Lookup Tags or import from a link</span></div>
-      </div>
-
-      <!-- Collections -->
-      <div class="field">
-        <label for="fLists">Collections (optional) <span style="font-size:0.72rem;color:var(--text-muted);font-weight:400">— comma separated, e.g. Favourites, To buy</span></label>
-        <input type="text" id="fLists" autocomplete="off" placeholder="Favourites, To buy…" oninput="renderListChips()" />
-        <div class="chip-row" id="listChips"></div>
-        <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:400"><input type="checkbox" id="fNoCheck" /> Never check for new chapters</label>
-      </div>
-
-      <!-- Link -->
-      <div class="field">
-        <label>Link (optional)</label>
-        <input type="url" id="fLink" placeholder="https://…" />
-      </div>
-
-      <!-- Thumbnail -->
-      <div class="field">
-        <label>Thumbnail URL (optional)</label>
-        <div class="thumb-row">
-          <div class="thumb-preview" id="thumbPreview">📖</div>
-          <div class="field" style="flex:1; margin:0;">
-            <input type="url" id="fThumb" placeholder="https://image-url…" oninput="previewThumb()" />
-          </div>
         </div>
       </div>
 
-      <!-- Status -->
-      <div class="field">
+      <!-- Status and progress -->
+      <div class="entry-core">
+        <div class="field">
         <label>Status *</label>
         <select id="fStatus">
           <option value="reading">Reading</option>
@@ -248,9 +191,7 @@
           <option value="dropped">Dropped</option>
         </select>
       </div>
-
-      <!-- Progress -->
-      <div class="field">
+        <div class="field">
         <label>Progress</label>
         <div class="progress-section">
           <div class="progress-type-toggle">
@@ -259,7 +200,7 @@
             <button class="progress-type-btn" id="btnPages" onclick="setProgressType('pages')">Pages</button>
           </div>
           <div class="progress-warning hidden" id="progressWarning">
-            ⚠️ You can only track by <strong>chapters</strong>, <strong>volumes</strong>, or <strong>pages</strong> — not multiple. Switch between them above. Changing type will clear the existing value.
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/> <path d="M12 9v4"/> <path d="M12 17h.01"/></svg> You can only track by <strong>chapters</strong>, <strong>volumes</strong>, or <strong>pages</strong> — not multiple. Switch between them above. Changing type will clear the existing value.
           </div>
           <div class="progress-inputs">
             <div class="field" id="chaptersField">
@@ -298,17 +239,76 @@
           </div>
         </div>
       </div>
+      </div>
 
       <!-- Notes -->
       <div class="field">
         <label>Notes</label>
-        <textarea id="fNotes" placeholder="Your thoughts, where you left off, recommendations…" rows="3"></textarea>
+        <textarea id="fNotes" placeholder="Your thoughts, where you left off, recommendations…" rows="2"></textarea>
       </div>
+
+      <!-- Tags -->
+      <details class="entry-section" id="tagsSection" open>
+        <summary><svg class="ico chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Tags</span></summary>
+        <div class="field">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;flex-wrap:wrap">
+          <label style="margin-bottom:0">Look up from</label>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <button class="btn-site" id="openAniListBtn" onclick="lookupFromAniList()" title="Fetch tags from AniList">
+              <img class="site-logo" src="https://anilist.co/img/icons/favicon-32x32.png" onerror="siteLogoFallback(this)" alt="AniList" />
+              <span class="site-label">AniList</span>
+            </button>
+            <button type="button" class="btn-site btn-site-open" onclick="openAniList(anilistIdState, document.getElementById('fTitle').value, document.getElementById('fLink').value)" title="Open this title's AniList page in a new tab (searches AniList if it isn't linked yet)">
+              <img class="site-logo" src="https://anilist.co/img/icons/favicon-32x32.png" onerror="siteLogoFallback(this)" alt="" />
+              <span class="site-label">Open <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/> <path d="M10 14 21 3"/> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
+            </button>
+            <button class="btn-site" id="openMUBtn" onclick="lookupFromMangaUpdates()" title="Fetch tags from MangaUpdates">
+              <img class="site-logo" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fencrypted-tbn0.gstatic.com%2Fimages%3Fq%3Dtbn%3AANd9GcQ8HPq8qdXYifvxu8XdsbuSiE4vjlLYw4k8kg%26s&f=1&nofb=1&ipt=67a46636722a9f680f9045b6fcaeeb7fe531f49d12494b4f03fd638bf1b31d08" onerror="this.style.display='none'" alt="MangaUpdates" style="border-radius:3px" />
+              <span class="site-label">MangaUpd</span>
+            </button>
+            <button class="btn-site" id="openNHBtn" onclick="lookupFromNH()" title="Fetch tags from NH">
+              <img class="site-logo nh-logo" src="/static/img/nh-logo.svg" alt="NH" />
+              <span class="site-label">NH</span>
+            </button>
+            <button class="btn btn-ghost" id="lookupTagsBtn" onclick="lookupTags()" style="font-size:0.78rem;padding:3px 10px;height:56px;border-radius:12px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/> <path d="m21 21-4.3-4.3"/></svg><br><span style="font-size:0.6rem">Lookup<br>Tags</span></button>
+          </div>
+        </div>
+        <input type="hidden" id="fTags" />
+        <div class="tags-preview" id="tagsPreview"><span class="tags-empty">No tags yet — click Lookup Tags or import from a link</span></div>
+      </div>
+      </details>
+
+      <!-- Everything else -->
+      <details class="entry-section" id="moreSection">
+        <summary><svg class="ico chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>More details</span><span class="entry-section-hint">link, cover, alternative titles, collections</span></summary>
+        <div class="field">
+        <label>Link (optional)</label>
+        <input type="url" id="fLink" placeholder="https://…" />
+      </div>
+        <div class="field">
+        <label for="fThumb">Cover image URL</label>
+        <input type="url" id="fThumb" placeholder="https://image-url…" oninput="previewThumb()" />
+      </div>
+        <div class="field" id="altTitlesField">
+        <label style="margin-bottom:6px">Alternative Titles <span style="font-size:0.72rem;color:var(--text-muted);font-weight:400">— also searched, useful for finding by JP/EN/native title</span></label>
+        <div style="display:flex;gap:6px;margin-bottom:6px">
+          <input type="text" id="fAltTitleInput" placeholder="Type a title and press Enter to add…" style="flex:1" onkeydown="altTitleKeydown(event)" autocomplete="off" />
+          <button type="button" class="btn btn-ghost" onclick="addAltTitle()" style="flex-shrink:0;padding:6px 12px">Add</button>
+        </div>
+        <div id="altTitlesPreview" style="display:flex;flex-wrap:wrap;gap:4px;min-height:20px"></div>
+      </div>
+        <div class="field">
+        <label for="fLists">Collections (optional) <span style="font-size:0.72rem;color:var(--text-muted);font-weight:400">— comma separated, e.g. Favourites, To buy</span></label>
+        <input type="text" id="fLists" autocomplete="off" placeholder="Favourites, To buy…" oninput="renderListChips()" />
+        <div class="chip-row" id="listChips"></div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:400"><input type="checkbox" id="fNoCheck" /> Never check for new chapters</label>
+      </div>
+      </details>
 
     </div>
 
     <div class="modal-footer">
-      <button class="btn btn-ghost danger hidden" id="deleteBtn" onclick="deleteEntry()">🗑 Delete</button>
+      <button class="btn btn-ghost danger hidden" id="deleteBtn" onclick="deleteEntry()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/> <line x1="10" x2="10" y1="11" y2="17"/> <line x1="14" x2="14" y1="11" y2="17"/></svg> Delete</button>
       <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
       <button class="btn btn-primary" id="saveBtnMain" onclick="saveEntry()">Save</button>
     </div>
@@ -319,7 +319,7 @@
 <div class="modal-backdrop hidden" id="importBackdrop" onclick="importBackdropClick(event)">
   <div class="modal" role="dialog" aria-modal="true" style="max-width:480px;">
     <div class="modal-header">
-      <span class="modal-title">🔗 Import from Link</span>
+      <span class="modal-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Import from Link</span>
       <button class="modal-close" onclick="closeImportModal()">&#x2715;</button>
     </div>
     <div class="modal-body">
@@ -334,7 +334,7 @@
       </div>
       <div class="dupe-warning hidden" id="importDupe"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><div class="dupe-info"><strong>Already in your library</strong><span id="importDupeDetail"></span></div></div>
       <div class="import-result hidden" id="importResult">
-        <div class="import-result-thumb" id="importResultThumb">📖</div>
+        <div class="import-result-thumb" id="importResultThumb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/> <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></div>
         <div>
           <div class="import-result-title" id="importResultTitle"></div>
           <div class="import-result-author" id="importResultAuthor"></div>
@@ -360,7 +360,7 @@
 <div class="modal-backdrop hidden" id="batchBackdrop" onclick="if(event.target===this&&_backdropMousedownTarget===this&&!batchRunning)closeBatchImport()">
   <div class="modal" role="dialog" aria-modal="true" style="max-width:580px;">
     <div class="modal-header">
-      <span class="modal-title">📥 Bulk Import</span>
+      <span class="modal-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/> <polyline points="7 10 12 15 17 10"/> <line x1="12" x2="12" y1="15" y2="3"/></svg> Bulk Import</span>
       <button class="modal-close" onclick="closeBatchImport()">&#x2715;</button>
     </div>
     <div class="modal-body">
@@ -418,7 +418,7 @@
 <div class="modal-backdrop hidden" id="settingsBackdrop" onclick="if(event.target===this&&_backdropMousedownTarget===this)closeSettings()">
   <div class="modal" role="dialog" aria-modal="true" style="max-width:460px;">
     <div class="modal-header">
-      <span class="modal-title">⚙️ Settings</span>
+      <span class="modal-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/> <circle cx="12" cy="12" r="3"/></svg> Settings</span>
       <button class="modal-close" onclick="closeSettings()">&#x2715;</button>
     </div>
     <div class="modal-body">
@@ -595,7 +595,7 @@
 <div class="modal-backdrop hidden" id="sauceBackdrop" onclick="if(event.target===this&&_backdropMousedownTarget===this)closeSauceModal()">
   <div class="modal" role="dialog" aria-modal="true" style="max-width:380px;">
     <div class="modal-header">
-      <span class="modal-title">🌶️ &ldquo;Sauce&rdquo;</span>
+      <span class="modal-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> &ldquo;Sauce&rdquo;</span>
       <button class="modal-close" onclick="closeSauceModal()">&#x2715;</button>
     </div>
     <div class="modal-body">
@@ -663,8 +663,8 @@
 <div class="modal-backdrop hidden" id="tagMgrBackdrop" onclick="if(event.target===this)closeTagManager()">
   <div class="modal" style="max-width:640px">
     <div class="modal-header">
-      <div class="modal-title" id="tagMgrTitle">🏷️ Manage tags</div>
-      <button class="modal-close" onclick="closeTagManager()" aria-label="Close">✕</button>
+      <div class="modal-title" id="tagMgrTitle"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/> <circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg> Manage tags</div>
+      <button class="modal-close" onclick="closeTagManager()" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button>
     </div>
     <div class="modal-body">
       <div class="tagmgr-bar">
@@ -680,7 +680,7 @@
   <div class="modal" style="max-width:460px" role="dialog" aria-modal="true" aria-labelledby="bulkTagTitle">
     <div class="modal-header">
       <div class="modal-title" id="bulkTagTitle"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg> Tag shown entries</div>
-      <button class="modal-close" onclick="closeBulkTag()" aria-label="Close">✕</button>
+      <button class="modal-close" onclick="closeBulkTag()" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button>
     </div>
     <div class="modal-body">
       <div class="settings-desc" id="bulkTagCount"></div>
@@ -696,14 +696,17 @@
 <div class="modal-backdrop hidden" id="statsBackdrop" onclick="if(event.target===this)closeStats()">
   <div class="modal" style="max-width:640px">
     <div class="modal-header">
-      <div class="modal-title" id="statsTitle">📊 Statistics</div>
-      <button class="modal-close" onclick="closeStats()" aria-label="Close">✕</button>
+      <div class="modal-title" id="statsTitle"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" x2="18" y1="20" y2="10"/> <line x1="12" x2="12" y1="20" y2="4"/> <line x1="6" x2="6" y1="20" y2="14"/></svg> Statistics</div>
+      <button class="modal-close" onclick="closeStats()" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button>
     </div>
     <div class="modal-body" id="statsBody"></div>
   </div>
 </div>
 
+<div class="modal-backdrop ui-dialog hidden" id="uiDialog"><div class="modal"><div class="modal-header"><div class="modal-title" id="uiDialogTitle"></div><button class="modal-close" type="button" aria-label="Close" onclick="uiDialogCancel()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="modal-body"><p class="ui-dialog-msg" id="uiDialogMsg"></p><div class="field"><input type="text" id="uiDialogInput" class="hidden" aria-label="Value" autocomplete="off" /></div></div><div class="modal-footer"><button class="btn btn-ghost" type="button" id="uiDialogCancel" onclick="uiDialogCancel()">Cancel</button><button class="btn btn-primary" type="button" id="uiDialogOk" onclick="uiDialogAccept()">OK</button></div></div></div>
+<script src="/static/js/icons.js"></script>
 <script src="/static/js/state.js"></script>
+<script src="/static/js/dialog.js"></script>
 <script src="/static/js/account.js"></script>
 <script src="/static/js/sync.js"></script>
 <script src="/static/js/modal.js"></script>
@@ -730,8 +733,8 @@
 <!-- ── Lookup Log Panel ── -->
 <div id="lookupLog" class="lookup-log" role="log" aria-live="polite">
   <div class="lookup-log-header">
-    <span>🔍 Tag Lookup</span>
-    <button class="lookup-log-close" onclick="closeLookupLog()" title="Close">✕</button>
+    <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/> <path d="m21 21-4.3-4.3"/></svg> Tag Lookup</span>
+    <button class="lookup-log-close" onclick="closeLookupLog()" title="Close"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button>
   </div>
   <div class="lookup-log-body" id="lookupLogBody"></div>
 </div>

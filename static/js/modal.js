@@ -58,12 +58,26 @@
     }
 
     previewThumb();
+    updateMoreDetails();
     // Reset dupe state
     document.getElementById('dupeWarning').classList.add('hidden');
     document.getElementById('saveBtnMain').textContent = 'Save';
     dupeConfirmed = false;
     document.getElementById('modalBackdrop').classList.remove('hidden');
     document.getElementById('fTitle').focus();
+  }
+
+  // "More details" stays closed on a blank form and opens when the entry has anything in it
+  function updateMoreDetails() {
+    const filled = document.getElementById('fLink').value.trim() || altTitlesState.length
+      || document.getElementById('fLists').value.trim() || document.getElementById('fNoCheck').checked;
+    document.getElementById('moreSection').open = !!filled;
+  }
+
+  function openMoreDetails(focusId) {
+    document.getElementById('moreSection').open = true;
+    const el = document.getElementById(focusId);
+    if (el) { el.scrollIntoView({ block: 'nearest' }); el.focus(); }
   }
 
   function closeModal() {
@@ -214,9 +228,9 @@
     const url = rawUrl;
     const safe = safeImgSrc(url);
     if (safe) {
-      preview.innerHTML = `<img src="${safe}" onerror="this.parentElement.innerHTML='📖'" alt="thumb" />`;
+      preview.innerHTML = `<img src="${safe}" onerror="coverFallback(this)" alt="thumb" />`;
     } else {
-      preview.innerHTML = '📖';
+      preview.innerHTML = svgIcon('book-open');
     }
   }
 
@@ -296,9 +310,9 @@
     }
   }
 
-  function deleteEntry() {
+  async function deleteEntry() {
     if (!editingId) return;
-    if (!confirm('Delete this entry? This cannot be undone.')) return;
+    if (!await askConfirm('Delete this entry? This cannot be undone.', { title: 'Delete entry', confirmLabel: 'Delete', danger: true })) return;
     const removedId = editingId;
     entries = entries.filter(e => e.id !== editingId);
     removeFromImageCache(removedId);
