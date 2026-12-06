@@ -87,14 +87,15 @@ jobs:
           dpkg-deb -I vlt-tracker-linux-x64.deb
           # CLI archive
           mkdir cli && tar -xzf vlt-tracker-linux-x64.tar.gz -C cli
-          (cd cli && PORT=3901 DOCKER=1 ./vlt-tracker >/dev/null 2>&1 & echo $! > ../cli.pid)
-          curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://localhost:3901/api/auth/status
+          (cd cli && PORT=3901 DOCKER=1 exec ./vlt-tracker) >cli.log 2>&1 &
+          echo $! > cli.pid
+          curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://localhost:3901/api/auth/status || { cat cli.log; exit 1; }
           kill "$(cat cli.pid)"
           # installer + service
           sudo dpkg -i vlt-tracker-linux-x64.deb
           test -x /usr/bin/vlt-tracker
           sudo systemctl start vlt-tracker
-          curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://localhost:3000/api/auth/status
+          curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://localhost:3000/api/auth/status || { sudo journalctl -u vlt-tracker --no-pager | tail -30; exit 1; }
           sudo systemctl stop vlt-tracker
           sudo test -f /var/lib/private/vlt-tracker/data/users.db || sudo find /var/lib -name users.db
           sudo apt-get remove -y vlt-tracker
@@ -171,13 +172,15 @@ jobs:
         run: |
           set -euo pipefail
           mkdir cli && tar -xzf vlt-tracker-macos-arm64.tar.gz -C cli
-          (cd cli && PORT=3903 DOCKER=1 ./vlt-tracker >/dev/null 2>&1 & echo $! > ../cli.pid)
-          curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://localhost:3903/api/auth/status
+          (cd cli && PORT=3903 DOCKER=1 exec ./vlt-tracker) >cli.log 2>&1 &
+          echo $! > cli.pid
+          curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://localhost:3903/api/auth/status || { cat cli.log; exit 1; }
           kill "$(cat cli.pid)"
           hdiutil attach vlt-tracker-macos-arm64.dmg -mountpoint /Volumes/vlt -nobrowse -quiet
           test -x "/Volumes/vlt/VLT Tracker.app/Contents/MacOS/launcher"
-          (PORT=3904 DOCKER=1 "/Volumes/vlt/VLT Tracker.app/Contents/MacOS/launcher" >/dev/null 2>&1 & echo $! > app.pid)
-          curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://localhost:3904/api/auth/status
+          PORT=3904 DOCKER=1 "/Volumes/vlt/VLT Tracker.app/Contents/MacOS/launcher" >app.log 2>&1 &
+          echo $! > app.pid
+          curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://localhost:3904/api/auth/status || { cat app.log; exit 1; }
           kill "$(cat app.pid)" || true
           test -f "$HOME/Library/Application Support/VLT Tracker/data/users.db"
           hdiutil detach /Volumes/vlt -quiet
