@@ -38,14 +38,14 @@ With Compose:
 services:
   vlt-tracker:
     image: jteaito/vlt-tracker:latest
-    restart: unless-stopped
-    ports: ["3000:3000"]
-    volumes: ["vlt-data:/app/data"]
+    container_name: vlt-tracker
     environment:
       - VLT_HTTPS=false   # leave off unless TLS ends at the container
-
-volumes:
-  vlt-data:
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./vlt-data:/app/data
+    restart: unless-stopped
 ```
 
 Keep `/app/data` on a volume. It holds the database, your covers and the session secret.
