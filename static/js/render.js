@@ -44,12 +44,12 @@
     const cached = imageCacheMap.get(storeKey(entry.id));
     if (cached) {
       const safe = safeImgSrc(cached);
-      if (safe) return `<img src="${safe}" onerror="coverFallback(this)" alt="cover" />`;
+      if (safe) return `<img src="${safe}" loading="lazy" decoding="async" onerror="coverFallback(this)" alt="cover" />`;
     }
     if (entry.thumb) {
       const src = entry.thumb;
       const safe = safeImgSrc(src);
-      if (safe) return `<img src="${safe}" onerror="coverFallback(this)" alt="cover" />`;
+      if (safe) return `<img src="${safe}" loading="lazy" decoding="async" onerror="coverFallback(this)" alt="cover" />`;
     }
     return svgIcon('book-open');
   }
@@ -192,6 +192,13 @@
       });
   }
 
+  // Typing fires once per keystroke; wait for a short pause before rebuilding the list.
+  let _searchTimer;
+  function searchChanged() {
+    clearTimeout(_searchTimer);
+    _searchTimer = setTimeout(renderEntries, 120);
+  }
+
   function renderEntries() {
     updateBadges();
     const filtered = getFiltered();
@@ -254,11 +261,11 @@
         </div>
         <div class="entry-site-btns" onclick="event.stopPropagation()">
           <button class="btn-site" onclick="lookupOnSite('anilist', ${escHtml(JSON.stringify(e.title))}, ${escHtml(JSON.stringify(e.id))})" title="Lookup on AniList">
-            <img class="site-logo" src="https://anilist.co/img/icons/favicon-32x32.png" onerror="siteLogoFallback(this)" alt="AniList" />
+            <img class="site-logo" loading="lazy" decoding="async" src="https://anilist.co/img/icons/favicon-32x32.png" onerror="siteLogoFallback(this)" alt="AniList" />
             <span class="site-label">AniList</span>
           </button>
           <button class="btn-site btn-site-open" onclick="openAniList(${e.anilistId || 'null'}, ${escHtml(JSON.stringify(e.title))}, ${escHtml(JSON.stringify(e.link || ''))})" title="Open this title's AniList page in a new tab (searches AniList if it isn't linked yet)">
-            <img class="site-logo" src="https://anilist.co/img/icons/favicon-32x32.png" onerror="siteLogoFallback(this)" alt="" />
+            <img class="site-logo" loading="lazy" decoding="async" src="https://anilist.co/img/icons/favicon-32x32.png" onerror="siteLogoFallback(this)" alt="" />
             <span class="site-label">Open ${svgIcon('external-link')}</span>
           </button>
           <button class="btn-site" onclick="syncProgress([${escHtml(JSON.stringify(e.id))}])" title="Refresh chapter / volume totals and publication status from AniList / MangaUpdates">
@@ -266,7 +273,7 @@
             <span class="site-label">Sync</span>
           </button>
           <button class="btn-site" onclick="lookupOnSite('mangaupdates', ${escHtml(JSON.stringify(e.title))}, ${escHtml(JSON.stringify(e.id))})" title="Lookup on MangaUpdates">
-            <img class="site-logo" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fencrypted-tbn0.gstatic.com%2Fimages%3Fq%3Dtbn%3AANd9GcQ8HPq8qdXYifvxu8XdsbuSiE4vjlLYw4k8kg%26s&f=1&nofb=1&ipt=67a46636722a9f680f9045b6fcaeeb7fe531f49d12494b4f03fd638bf1b31d08" onerror="this.style.display='none'" alt="MangaUpdates" style="border-radius:3px" />
+            <img class="site-logo" loading="lazy" decoding="async" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fencrypted-tbn0.gstatic.com%2Fimages%3Fq%3Dtbn%3AANd9GcQ8HPq8qdXYifvxu8XdsbuSiE4vjlLYw4k8kg%26s&f=1&nofb=1&ipt=67a46636722a9f680f9045b6fcaeeb7fe531f49d12494b4f03fd638bf1b31d08" onerror="this.style.display='none'" alt="MangaUpdates" style="border-radius:3px" />
             <span class="site-label">MangaUpd</span>
           </button>
           ${!(e.link && (e.link.includes('nhentai.net') || /^\d+$/.test(e.link))) ? `

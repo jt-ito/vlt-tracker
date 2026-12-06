@@ -113,7 +113,7 @@
     <div class="toolbar">
       <div class="search-wrap">
         <span class="search-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/> <path d="m21 21-4.3-4.3"/></svg></span>
-        <input type="text" id="searchInput" placeholder="Search titles, authors…" oninput="this.closest('.search-wrap').classList.toggle('has-value',this.value.length>0);renderEntries()" />
+        <input type="text" id="searchInput" placeholder="Search titles, authors…" oninput="this.closest('.search-wrap').classList.toggle('has-value',this.value.length>0);searchChanged()" />
         <button class="search-clear" title="Clear search" onclick="document.getElementById('searchInput').value='';this.closest('.search-wrap').classList.remove('has-value');renderEntries();document.getElementById('searchInput').focus()">&#x2715;</button>
       </div>
 

@@ -1508,3 +1508,7 @@ main:focus { outline: none; }
     max-height: 90dvh;
   }
 }
+
+/* Skip layout and paint for cards that are off screen; "auto" remembers each card's real height once seen. */
+.entry-card, .entry-compact-row, .entry-link-row { content-visibility: auto; contain-intrinsic-size: auto 150px; }
+.entry-grid-card { content-visibility: auto; contain-intrinsic-size: auto 410px; }
