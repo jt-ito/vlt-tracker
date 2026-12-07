@@ -4,9 +4,9 @@
 [![Docker Pulls](https://img.shields.io/docker/pulls/jteaito/vlt-tracker?style=flat-square)](https://hub.docker.com/r/jteaito/vlt-tracker)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
-Your manga, doujinshi and light novel backlog, in one place you host yourself.
+A self-hosted tracker for your manga, doujinshi and light novel backlog.
 
-Paste a link and VLT Tracker fills in the title, author, tags and cover. Mark where you stopped reading, and pick it up from your phone, laptop or another browser later. It ships as one small program with its own database, so there is nothing else to install.
+Paste a link and VLT Tracker fills in the title, author, tags and cover. Note which chapter you stopped at, and your list follows you to your phone, laptop or another browser. It ships as one small program with its own database, so there is nothing else to install.
 
 > VLT Tracker is a tracking tool. It does not host, store or stream any reading material. Metadata and covers come from public endpoints, and the project has no affiliation with them.
 
